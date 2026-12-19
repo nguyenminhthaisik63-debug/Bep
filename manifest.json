@@ -1,0 +1,43 @@
+{
+  "id": "./index.html",
+  "name": "Bếp Kiên Trì · Menu Lành Mạnh",
+  "short_name": "Bếp Kiên Trì",
+  "description": "Ứng dụng quản lý thực đơn ít dầu mỡ, giàu đạm, tủ lạnh, thực đơn tuần, chế độ vào bếp & từ vựng ẩm thực Nga–Việt chạy 100% offline.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#0f1311",
+  "theme_color": "#1d7a4c",
+  "categories": [
+    "food",
+    "health",
+    "lifestyle",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

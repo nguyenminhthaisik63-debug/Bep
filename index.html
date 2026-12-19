@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1d7a4c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bếp Kiên Trì">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Bếp Kiên Trì · Menu món ăn / Меню моих блюд</title>
+<style>
+  /* ================= BIẾN MÀU & CHỦ ĐỀ (LIGHT / DARK) ================= */
+  :root {
+    --bg: #f5f6f2;
+    --bg-elevated: #ffffff;
+    --bg-soft: #eef2ec;
+    --text: #18201b;
+    --text-muted: #606d64;
+    --accent: #1d7a4c;
+    --accent-hover: #16603b;
+    --accent-soft: rgba(29, 122, 76, 0.11);
+    --pro: #1d4ed8;
+    --pro-soft: rgba(29, 78, 216, 0.11);
+    --kcal: #c2410c;
+    --kcal-soft: rgba(194, 65, 12, 0.11);
+    --gold: #d97706;
+    --gold-soft: rgba(217, 119, 6, 0.12);
+    --danger: #dc2626;
+    --danger-soft: rgba(220, 38, 38, 0.1);
+    --line: #e2e7df;
+    --shadow-sm: 0 2px 8px rgba(18, 34, 24, 0.05);
+    --shadow-md: 0 10px 28px rgba(18, 34, 24, 0.08);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --header-bg: rgba(245, 246, 242, 0.9);
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f1311;
+    --bg-elevated: #171d19;
+    --bg-soft: #1f2722;
+    --text: #eef3ef;
+    --text-muted: #93a398;
+    --accent: #3ed38b;
+    --accent-hover: #2ec27a;
+    --accent-soft: rgba(62, 211, 139, 0.14);
+    --pro: #60a5fa;
+    --pro-soft: rgba(96, 165, 250, 0.16);
+    --kcal: #fb923c;
+    --kcal-soft: rgba(251, 146, 60, 0.15);
+    --gold: #f59e0b;
+    --gold-soft: rgba(245, 158, 11, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.14);
+    --line: #28332c;
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+    --header-bg: rgba(15, 19, 17, 0.9);
+  }
+
+  /* ================= RESET & NỀN TẢNG (TỐI ƯU TABLET & APK) ================= */
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.2s ease, color 0.2s ease;
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* ================= THANH ĐIỀU HƯỚNG TRÊN CÙNG ================= */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 0 10px;
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .brand-logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, var(--accent), #0f5132);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 1.35rem;
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .brand .subtitle {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* ================= THANH CHUYỂN TAB 4 CHỨC NĂNG ================= */
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 6px;
+    margin: 16px 0 8px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    box-shadow: var(--shadow-sm);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 10px 14px;
+    border-radius: 11px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+    min-height: 44px;
+  }
+  .nav-tab:hover { color: var(--text); background: var(--bg-soft); }
+  .nav-tab.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(29, 122, 76, 0.24);
+  }
+  [data-theme="dark"] .nav-tab.active { color: #072013; }
+  .tab-badge {
+    font-size: 0.72rem;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(128, 128, 128, 0.18);
+  }
+  .nav-tab.active .tab-badge { background: rgba(255, 255, 255, 0.25); }
+  [data-theme="dark"] .nav-tab.active .tab-badge { background: rgba(0, 0, 0, 0.2); }
+  .view-section[hidden] { display: none !important; }
+
+  /* ================= NÚT & INPUT (TOUCH-FRIENDLY TABLET) ================= */
+  button, input, select, textarea { font: inherit; color: var(--text); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 14px;
+    min-height: 40px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--bg-elevated);
+    cursor: pointer;
+    font-size: 0.87rem;
+    font-weight: 600;
+    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(29, 122, 76, 0.24);
+  }
+  [data-theme="dark"] .btn-primary { color: #072013; }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-soft { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .btn-soft:hover { border-color: var(--accent); }
+  .btn-gold { background: var(--gold-soft); color: var(--gold); border-color: transparent; }
+  .btn-gold:hover { border-color: var(--gold); }
+  .btn-pro { background: var(--pro-soft); color: var(--pro); border-color: transparent; }
+  .btn-pro:hover { border-color: var(--pro); }
+  .btn-danger { color: var(--danger); border-color: transparent; background: var(--danger-soft); }
+  .btn-danger:hover { border-color: var(--danger); }
+  .btn-icon { padding: 8px 11px; min-width: 40px; }
+
+  input[type="text"], input[type="search"], input[type="number"], select, textarea {
+    padding: 10px 12px;
+    min-height: 42px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--bg-elevated);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  /* ================= DASHBOARD THỐNG KÊ CÁ NHÂN ================= */
+  .hero-dashboard {
+    margin: 12px 0 18px;
+    display: grid;
+    grid-template-columns: 285px 1fr;
+    gap: 14px;
+  }
+  .progress-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .ring-wrap { position: relative; width: 78px; height: 78px; flex-shrink: 0; }
+  .ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: var(--bg-soft); stroke-width: 8; }
+  .ring-fg { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }
+  .ring-label { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: 1rem; color: var(--accent); }
+  .progress-info .title { font-weight: 700; font-size: 0.96rem; }
+  .progress-info .ru-small { font-size: 0.84rem; color: var(--accent); margin-bottom: 3px; }
+  .progress-info .sub { font-size: 0.8rem; color: var(--text-muted); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .kpi-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .kpi-top { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+  .kpi-val { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+  .kpi-val.pro-accent { color: var(--pro); }
+  .kpi-sub { font-size: 0.76rem; color: var(--text-muted); }
+
+  /* ================= BỘ LỌC & TÌM KIẾM ================= */
+  .controls-panel {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+  }
+  .search-row { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; margin-bottom: 12px; }
+  .search-box { position: relative; display: flex; align-items: center; }
+  .search-box input { width: 100%; padding-left: 38px; }
+  .search-icon { position: absolute; left: 12px; color: var(--text-muted); pointer-events: none; }
+  .chips-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip:hover { border-color: var(--accent); }
+  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  [data-theme="dark"] .chip.active { color: #072013; }
+  .chip .count { font-size: 0.74rem; padding: 1px 6px; border-radius: 999px; background: rgba(128, 128, 128, 0.15); }
+  .chip.active .count { background: rgba(255, 255, 255, 0.25); }
+  [data-theme="dark"] .chip.active .count { background: rgba(0, 0, 0, 0.2); }
+
+  .result-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 2px 12px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* ================= LƯỚI THẺ MÓN ĂN ================= */
+  .dish-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 16px;
+  }
+  .dish-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .dish-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .dish-card.is-done { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+
+  .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .dish-emoji {
+    width: 52px; height: 52px; border-radius: 14px; background: var(--bg-soft);
+    display: grid; place-items: center; font-size: 1.9rem; flex-shrink: 0;
+  }
+  .card-head-right { display: flex; align-items: center; gap: 6px; }
+  .pill-btn {
+    border: 1px solid var(--line); background: var(--bg); border-radius: 999px;
+    padding: 6px 10px; cursor: pointer; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .pill-btn.fav-on { border-color: #ef4444; background: rgba(239, 68, 68, 0.1); }
+
+  .dish-title-vi { font-size: 1.08rem; font-weight: 750; line-height: 1.3; margin: 0; }
+  .dish-ru-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--bg-soft); border-radius: var(--radius-md); padding: 8px 11px;
+  }
+  .dish-title-ru { font-size: 1.25rem; font-weight: 700; color: var(--accent); line-height: 1.3; word-break: break-word; }
+  .speak-btn {
+    border: none; background: var(--bg-elevated); border-radius: 999px;
+    width: 36px; height: 36px; display: grid; place-items: center;
+    cursor: pointer; flex-shrink: 0; font-size: 1rem; box-shadow: var(--shadow-sm);
+  }
+  .speak-btn:active { transform: scale(0.92); }
+
+  .macro-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .macro-pill {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 10px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+  }
+  .macro-kcal { background: var(--kcal-soft); color: var(--kcal); }
+  .macro-pro { background: var(--pro-soft); color: var(--pro); }
+  .macro-label { font-weight: 500; font-size: 0.74rem; opacity: 0.9; }
+
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge {
+    font-size: 0.75rem; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--text-muted); background: var(--bg);
+  }
+  .badge-green { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .badge-blue { background: var(--pro-soft); color: var(--pro); border-color: transparent; }
+  .badge-gold { background: var(--gold-soft); color: var(--gold); border-color: transparent; }
+
+  details.recipe-box { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 9px 12px; }
+  details.recipe-box summary { cursor: pointer; font-size: 0.85rem; font-weight: 650; color: var(--accent); user-select: none; }
+  .ing-list { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
+  .ing-tag { font-size: 0.78rem; background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 7px; padding: 2px 8px; }
+  .ing-tag.have { background: var(--accent-soft); color: var(--accent); border-color: transparent; font-weight: 600; }
+  .ing-tag.miss { background: var(--gold-soft); color: var(--gold); border-color: transparent; font-weight: 600; }
+  .recipe-note { margin: 6px 0 0; font-size: 0.87rem; color: var(--text); white-space: pre-line; line-height: 1.5; }
+
+  .card-footer { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 8px; }
+  .cook-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.79rem; color: var(--text-muted); }
+  .card-actions { display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 6px; }
+  .card-actions .btn { padding: 7px 9px; font-size: 0.8rem; min-height: 38px; }
+
+  .empty-state {
+    grid-column: 1 / -1; text-align: center; padding: 44px 20px;
+    background: var(--bg-elevated); border: 1px dashed var(--line); border-radius: var(--radius-lg); color: var(--text-muted);
+  }
+
+  /* ================= TAB 2: TRỢ LÝ & TỦ LẠNH ================= */
+  .assistant-layout { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; margin-top: 10px; align-items: start; }
+  .panel-card { background: var(--bg-elevated); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-sm); }
+  .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .panel-head h2 { margin: 0; font-size: 1.06rem; font-weight: 750; }
+  .panel-head p { margin: 2px 0 0; font-size: 0.82rem; color: var(--text-muted); }
+  .setting-group { margin-bottom: 14px; }
+  .setting-label { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); margin-bottom: 7px; display: block; }
+  .seg-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .seg-btn {
+    padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--bg); font-size: 0.83rem; font-weight: 600; cursor: pointer;
+  }
+  .seg-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  [data-theme="dark"] .seg-btn.active { color: #072013; }
+
+  .fridge-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .fridge-toolbar input { flex: 1; min-width: 160px; }
+  .fridge-chips {
+    display: flex; flex-wrap: wrap; gap: 7px; max-height: 240px; overflow-y: auto;
+    padding: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md);
+  }
+  .ing-pill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--bg-elevated); font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  }
+  .ing-pill.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+  [data-theme="dark"] .ing-pill.selected { color: #072013; }
+  .fridge-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; flex-wrap: wrap; font-size: 0.8rem; color: var(--text-muted); }
+
+  .spotlight-card {
+    background: linear-gradient(145deg, var(--bg-elevated), var(--bg-soft));
+    border: 2px solid var(--accent); border-radius: var(--radius-lg); padding: 18px;
+    box-shadow: var(--shadow-md); display: flex; flex-direction: column; gap: 12px;
+  }
+  .spotlight-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .score-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+    background: var(--accent); color: #fff; font-size: 0.82rem; font-weight: 800;
+  }
+  [data-theme="dark"] .score-pill { color: #072013; }
+  .spotlight-hero { display: flex; align-items: center; gap: 14px; }
+  .spotlight-emoji {
+    width: 64px; height: 64px; border-radius: 16px; background: var(--bg-elevated);
+    border: 1px solid var(--line); display: grid; place-items: center; font-size: 2.3rem; flex-shrink: 0;
+  }
+  .spotlight-reasons { display: flex; flex-wrap: wrap; gap: 6px; }
+  .spotlight-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .match-bar-wrap { margin-top: 2px; }
+  .match-bar-top { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; }
+  .match-bar-track { height: 7px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; }
+  .match-bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.35s ease; }
+  .section-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 20px 0 12px; flex-wrap: wrap; }
+  .section-title-row h3 { margin: 0; font-size: 1.05rem; }
+
+  /* ================= TAB 3: THỰC ĐƠN TUẦN & ĐI CHỢ ================= */
+  .planner-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    flex-wrap: wrap; margin: 12px 0 14px;
+  }
+  .planner-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px;
+  }
+  .planner-layout {
+    display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; align-items: start;
+  }
+  .week-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; }
+  .day-card {
+    background: var(--bg-elevated); border: 1px solid var(--line); border-radius: var(--radius-lg);
+    padding: 14px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 9px;
+  }
+  .day-card.today { border: 2px solid var(--accent); }
+  .day-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+  .day-title { font-weight: 800; font-size: 0.95rem; }
+  .day-ru { font-size: 0.78rem; color: var(--accent); font-weight: 600; }
+  .day-macros { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); }
+
+  .meal-slot {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .meal-slot-top { display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+  .meal-slot select { width: 100%; padding: 7px 9px; min-height: 36px; font-size: 0.83rem; }
+
+  .shop-panel { position: sticky; top: 82px; }
+  .shop-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 11px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line);
+    margin-bottom: 7px; cursor: pointer;
+  }
+  .shop-item.checked { opacity: 0.55; text-decoration: line-through; }
+  .shop-item-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .shop-name { font-size: 0.88rem; font-weight: 600; word-break: break-word; }
+  .shop-ru { font-size: 0.85rem; color: var(--accent); font-weight: 700; }
+
+  /* ================= TAB 4: TỪ VỰNG BẾP NGA & FLASHCARD ================= */
+  .vocab-toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; margin: 12px 0 14px;
+  }
+  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px; }
+  .vocab-card {
+    background: var(--bg-elevated); border: 1px solid var(--line); border-radius: var(--radius-md);
+    padding: 14px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 6px;
+  }
+  .vocab-ru { font-size: 1.3rem; font-weight: 800; color: var(--accent); line-height: 1.25; }
+  .vocab-vi { font-size: 0.96rem; font-weight: 650; }
+  .vocab-ex { font-size: 0.82rem; color: var(--text-muted); }
+
+  .flashcard-stage {
+    max-width: 560px; margin: 12px auto 20px; text-align: center;
+  }
+  .flashcard-box {
+    background: linear-gradient(155deg, var(--bg-elevated), var(--bg-soft));
+    border: 2px solid var(--accent); border-radius: 22px; padding: 34px 22px;
+    min-height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    cursor: pointer; box-shadow: var(--shadow-md); user-select: none;
+  }
+  .fc-word { font-size: 2rem; font-weight: 800; color: var(--accent); line-height: 1.25; }
+  .fc-meaning { font-size: 1.3rem; font-weight: 700; color: var(--text); }
+  .fc-hint { font-size: 0.84rem; color: var(--text-muted); }
+
+  /* ================= CHẾ ĐỘ VÀO BẾP (COOKING MODE + TIMER + WAKE LOCK) ================= */
+  dialog.cook-modal {
+    width: min(720px, 96vw); max-height: 92vh; padding: 22px;
+  }
+  .timer-box {
+    background: var(--bg-soft); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px; text-align: center; margin-bottom: 14px;
+  }
+  .timer-display {
+    font-size: 3rem; font-weight: 850; font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em; color: var(--accent); line-height: 1.1; margin: 6px 0 12px;
+  }
+  .timer-controls { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .timer-presets { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+  .cook-step-item {
+    display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 11px; margin-bottom: 8px;
+    font-size: 1.02rem; cursor: pointer;
+  }
+  .cook-step-item.done-step { opacity: 0.55; text-decoration: line-through; }
+
+  /* ================= MODAL CHUNG ================= */
+  dialog {
+    border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg-elevated);
+    color: var(--text); width: min(560px, 94vw); max-height: 90vh; overflow-y: auto;
+    padding: 20px; box-shadow: var(--shadow-md);
+  }
+  dialog::backdrop { background: rgba(0, 0, 0, 0.58); backdrop-filter: blur(3px); }
+  .dlg-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); gap: 8px; }
+  .dlg-header h2 { margin: 0; font-size: 1.12rem; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+  .form-field.full { grid-column: 1 / -1; }
+  .form-field label { font-size: 0.83rem; font-weight: 600; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .stress-btn { font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg-soft); color: var(--accent); cursor: pointer; font-weight: 600; }
+  .emoji-picks { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+  .emoji-pick { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 5px 8px; cursor: pointer; font-size: 1.1rem; }
+  .checks-row { display: flex; flex-wrap: wrap; gap: 14px; padding: 9px 12px; background: var(--bg-soft); border-radius: var(--radius-md); margin: 6px 0 14px; }
+  .check-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+  .dlg-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+
+  .backup-box { display: flex; flex-direction: column; gap: 12px; }
+  .backup-item {
+    padding: 14px; border-radius: var(--radius-md); background: var(--bg-soft); border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .backup-item h4 { margin: 0 0 3px; font-size: 0.94rem; }
+  .backup-item p { margin: 0; font-size: 0.82rem; color: var(--text-muted); }
+
+  /* ================= TOAST ================= */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%) translateY(90px);
+    background: var(--text); color: var(--bg); padding: 11px 18px; border-radius: 999px;
+    font-size: 0.88rem; font-weight: 650; box-shadow: var(--shadow-md);
+    opacity: 0; transition: transform 0.25s ease, opacity 0.25s ease; z-index: 120;
+    max-width: 92vw; text-align: center;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  /* ================= RESPONSIVE TABLET & ĐIỆN THOẠI ================= */
+  @media (max-width: 960px) {
+    .hero-dashboard { grid-template-columns: 1fr; }
+    .kpi-grid, .planner-stats { grid-template-columns: repeat(2, 1fr); }
+    .assistant-layout, .planner-layout { grid-template-columns: 1fr; }
+    .shop-panel { position: static; }
+  }
+  @media (max-width: 620px) {
+    .search-row, .form-grid, .dish-grid, .spotlight-actions { grid-template-columns: 1fr; }
+    .brand h1 { font-size: 1.02rem; }
+    .topbar-actions { width: 100%; justify-content: space-between; }
+    .timer-display { font-size: 2.3rem; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- THANH ĐẦU TRANG -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">🥗</div>
+        <div>
+          <h1>Bếp Kiên Trì <span style="color:var(--text-muted);font-weight:500">/ Моя́ ку́хня</span></h1>
+          <div class="subtitle">Ít dầu mỡ · Giàu đạm · Offline App · Здоро́вое пита́ние</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-gold" id="installPwaBtn" hidden>📲 Cài App</button>
+        <button class="btn btn-icon" id="themeBtn" title="Đổi giao diện Sáng/Tối / Сменить тему">🌓</button>
+        <button class="btn" id="backupBtn">💾 JSON</button>
+        <button class="btn btn-primary" id="addBtn">+ Thêm món</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- THANH 4 TAB CHỨC NĂNG CHÍNH -->
+    <nav class="nav-tabs" aria-label="Điều hướng chính">
+      <button type="button" class="nav-tab active" data-view="menu">
+        📖 Thực đơn <span class="tab-badge" id="tabMenuCount">0</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="assistant">
+        🧊 Hôm nay ăn gì? <span class="tab-badge" id="tabFridgeCount">0</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="planner">
+        📅 Lịch tuần & Đi chợ <span class="tab-badge" id="tabShopCount">0</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="vocab">
+        📚 Từ vựng Nga <span class="tab-badge" id="tabVocabCount">0</span>
+      </button>
+    </nav>
+
+    <!-- ================= TAB 1: THỰC ĐƠN & DASHBOARD ================= -->
+    <section id="viewMenu" class="view-section">
+      <div class="hero-dashboard">
+        <div class="progress-card">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 90 90">
+              <circle class="ring-bg" cx="45" cy="45" r="36"></circle>
+              <circle class="ring-fg" id="ringFg" cx="45" cy="45" r="36"
+                stroke-dasharray="226.19" stroke-dashoffset="226.19"></circle>
+            </svg>
+            <div class="ring-label" id="ringPct">0%</div>
+          </div>
+          <div class="progress-info">
+            <div class="title">Tiến độ làm chủ bếp</div>
+            <div class="ru-small">У́ровень кулина́рии</div>
+            <div class="sub" id="ringDetail">0 / 0 món đã thạo</div>
+            <div class="sub" id="ringHealthy">🌿 0% ít dầu mỡ</div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top"><span>Đã nấu thạo</span><span>✅</span></div>
+            <div class="kpi-val" id="kpiDone">0</div>
+            <div class="kpi-sub">Уме́ю гото́вить</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span>Tổng lượt nấu</span><span>🔥</span></div>
+            <div class="kpi-val" id="kpiCooks">0</div>
+            <div class="kpi-sub">Всего́ пригото́вил</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span>Giàu đạm (≥20g)</span><span>💪</span></div>
+            <div class="kpi-val pro-accent" id="kpiHighPro">0</div>
+            <div class="kpi-sub" id="kpiAvgPro">TB 0g đạm / món</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span>Món yêu thích</span><span>❤️</span></div>
+            <div class="kpi-val" id="kpiFav">0</div>
+            <div class="kpi-sub" id="kpiAvgKcal">TB 0 kcal / món</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="search-row">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="search" id="searchInput" placeholder="Tìm tên món Việt, Nga hoặc nguyên liệu... / По́иск...">
+          </div>
+          <select id="statusFilter" aria-label="Lọc trạng thái">
+            <option value="all">Tất cả trạng thái / Все</option>
+            <option value="done">✅ Đã nấu được / Уме́ю</option>
+            <option value="todo">🎯 Muốn học / Хочу́ научи́ться</option>
+            <option value="highProtein">💪 Giàu đạm (≥20g) / Мно́го белка́</option>
+            <option value="fav">❤️ Yêu thích / Избра́нное</option>
+            <option value="light">🌿 Ít dầu mỡ / Ма́ло ма́сла</option>
+          </select>
+          <select id="sortSelect" aria-label="Sắp xếp">
+            <option value="default">Sắp xếp: Mặc định</option>
+            <option value="highProtein">💪 Nhiều đạm nhất</option>
+            <option value="lowKcal">⚡ Ít calo nhất</option>
+            <option value="fast">⏱ Nấu nhanh nhất</option>
+            <option value="mostCooked">🔥 Nấu nhiều nhất</option>
+            <option value="newest">✨ Mới thêm</option>
+          </select>
+        </div>
+        <div class="chips-row" id="categoryChips"></div>
+      </div>
+
+      <div class="result-meta">
+        <span id="resultSummary">Đang tải...</span>
+        <button type="button" class="btn btn-soft" id="quickJumpAssistant" style="padding:5px 11px;min-height:34px;font-size:.8rem">
+          🧊 Mở Trợ lý Hôm nay ăn gì? →
+        </button>
+      </div>
+
+      <div class="dish-grid" id="dishGrid"></div>
+    </section>
+
+    <!-- ================= TAB 2: TRỢ LÝ "HÔM NAY ĂN GÌ?" & TỦ LẠNH ================= -->
+    <section id="viewAssistant" class="view-section" hidden>
+      <div class="assistant-layout">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>🧊 Tủ lạnh & Quỹ thời gian / Холоди́льник и вре́мя</h2>
+              <p>Tick nguyên liệu đang có + chọn thời gian rảnh để tìm món hợp nhất.</p>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <span class="setting-label">⏱ Quỹ thời gian rảnh / Свобо́дное вре́мя</span>
+            <div class="seg-row" id="timeSegments">
+              <button type="button" class="seg-btn active" data-time="999">Bất kỳ</button>
+              <button type="button" class="seg-btn" data-time="10">⚡ ≤ 10p</button>
+              <button type="button" class="seg-btn" data-time="20">🏃 ≤ 20p</button>
+              <button type="button" class="seg-btn" data-time="30">🍳 ≤ 30p</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <span class="setting-label">🎯 Mục tiêu bữa này / Цель приёма пи́щи</span>
+            <div class="seg-row" id="goalSegments">
+              <button type="button" class="seg-btn active" data-goal="balanced">⚖️ Cân bằng</button>
+              <button type="button" class="seg-btn" data-goal="workout">💪 Sau tập (Đạm cao)</button>
+              <button type="button" class="seg-btn" data-goal="light">🌿 Ít calo</button>
+              <button type="button" class="seg-btn" data-goal="learn">🎯 Học món mới</button>
+            </div>
+          </div>
+
+          <div class="setting-group" style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center">
+            <select id="assistantCatSelect" aria-label="Nhóm món"></select>
+            <label class="check-label" style="font-size:.82rem">
+              <input type="checkbox" id="assistantLightOnly" checked> 🌿 Chỉ ít dầu
+            </label>
+          </div>
+
+          <div class="setting-group" style="margin-bottom:0">
+            <span class="setting-label">🧺 Nguyên liệu đang có / Проду́кты в холоди́льнике</span>
+            <div class="fridge-toolbar">
+              <input type="search" id="fridgeSearch" placeholder="Tìm nguyên liệu (gà, trứng, гречка)...">
+              <button type="button" class="btn btn-soft" id="fridgePresetBtn" style="padding:7px 10px;font-size:.8rem">⚡ Hay có</button>
+              <button type="button" class="btn" id="fridgeClearBtn" style="padding:7px 10px;font-size:.8rem">Xóa chọn</button>
+            </div>
+            <div class="fridge-chips" id="fridgeChips"></div>
+            <div class="fridge-footer">
+              <span id="fridgeSelectedInfo">Đã chọn: 0 nguyên liệu</span>
+              <label class="check-label" style="font-size:.79rem;font-weight:500">
+                <input type="checkbox" id="ignoreStaplesCheck" checked> Mặc định có gia vị cơ bản
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="spotlight-card" id="spotlightCard"></div>
+        </div>
+      </div>
+
+      <div class="section-title-row">
+        <h3>📊 Xếp hạng phù hợp hôm nay / Лу́чшие вариа́нты</h3>
+        <span id="assistantSummary" style="font-size:.84rem;color:var(--text-muted)"></span>
+      </div>
+      <div class="dish-grid" id="assistantGrid"></div>
+    </section>
+
+    <!-- ================= TAB 3: THỰC ĐƠN TUẦN & DANH SÁCH ĐI CHỢ ================= -->
+    <section id="viewPlanner" class="view-section" hidden>
+      <div class="planner-header">
+        <div>
+          <h2 style="margin:0;font-size:1.18rem">📅 Thực đơn tuần & Đi chợ / План на неде́лю и поку́пки</h2>
+          <div style="font-size:.83rem;color:var(--text-muted)">Lên lịch Sáng–Trưa–Tối 7 ngày, tự tính đạm/calo & gom đồ cần mua bằng tiếng Việt–Nga.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-primary" id="autoPlanBtn">✨ Tự xếp thực đơn tuần</button>
+          <button type="button" class="btn btn-danger" id="clearPlanBtn">🗑 Xóa lịch tuần</button>
+        </div>
+      </div>
+
+      <div class="planner-stats">
+        <div class="kpi-card">
+          <div class="kpi-top"><span>Số bữa đã xếp</span><span>🍽️</span></div>
+          <div class="kpi-val" id="planMealsCount">0/21</div>
+          <div class="kpi-sub">Заплани́ровано</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span>TB Calo / ngày</span><span>⚡</span></div>
+          <div class="kpi-val" id="planAvgKcal">0</div>
+          <div class="kpi-sub">ккал / день</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span>TB Đạm / ngày</span><span>💪</span></div>
+          <div class="kpi-val pro-accent" id="planAvgPro">0g</div>
+          <div class="kpi-sub">белка́ / день</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span>Tỉ lệ lành mạnh</span><span>🌿</span></div>
+          <div class="kpi-val" id="planHealthyPct">0%</div>
+          <div class="kpi-sub">Ма́ло ма́сла</div>
+        </div>
+      </div>
+
+      <div class="planner-layout">
+        <!-- Lưới 7 ngày trong tuần -->
+        <div class="week-grid" id="weekGrid"></div>
+
+        <!-- Checklist đi chợ song ngữ VN-Nga -->
+        <div class="panel-card shop-panel">
+          <div class="panel-head">
+            <div>
+              <h2>🛒 Checklist đi chợ / Спи́сок поку́пок</h2>
+              <p>Tự động lấy nguyên liệu từ lịch tuần và trừ đi đồ đã có trong tủ lạnh.</p>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:6px;margin-bottom:10px">
+            <input type="text" id="customShopInput" placeholder="Thêm đồ mua ngoài (VD: Sữa tươi / Молоко́)..." style="flex:1">
+            <button type="button" class="btn btn-soft" id="addCustomShopBtn">+ Thêm</button>
+          </div>
+
+          <div id="shoppingList"></div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+            <button type="button" class="btn btn-soft" id="moveBoughtToFridgeBtn" style="flex:1">🧊 Đẩy đồ đã mua vào Tủ lạnh</button>
+            <button type="button" class="btn" id="copyShopBtn">📋 Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: TỪ VỰNG BẾP NGA & FLASHCARD ================= -->
+    <section id="viewVocab" class="view-section" hidden>
+      <div class="vocab-toolbar">
+        <div>
+          <h2 style="margin:0;font-size:1.18rem">📚 Sổ tay từ vựng ẩm thực Nga / Кулина́рный слова́рь</h2>
+          <div style="font-size:.83rem;color:var(--text-muted)">Tự động trích xuất từ thực đơn của bạn + động từ nấu ăn thông dụng (nhấn 🔊 để nghe).</div>
+        </div>
+        <div class="seg-row" id="vocabModeSegs">
+          <button type="button" class="seg-btn active" data-vmode="list">📋 Danh sách / Спи́сок</button>
+          <button type="button" class="seg-btn" data-vmode="cards">🃏 Lật thẻ ôn nhanh / Ка́рточки</button>
+        </div>
+      </div>
+
+      <div class="controls-panel" id="vocabFilterBar">
+        <div class="search-row" style="grid-template-columns:1fr auto;margin-bottom:0">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="search" id="vocabSearch" placeholder="Tìm từ vựng tiếng Việt hoặc tiếng Nga... / По́иск сло́ва...">
+          </div>
+          <select id="vocabTypeFilter">
+            <option value="all">Tất cả nhóm từ / Все</option>
+            <option value="dish">🍽️ Tên món ăn / Блю́да</option>
+            <option value="ing">🥕 Nguyên liệu / Проду́кты</option>
+            <option value="verb">🔥 Động từ nấu ăn / Глаго́лы</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="vocabListWrap" class="vocab-grid"></div>
+
+      <div id="vocabCardsWrap" class="flashcard-stage" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.86rem;color:var(--text-muted)">
+          <span id="fcProgress">Thẻ 1 / 1</span>
+          <button type="button" class="btn btn-soft" id="fcShuffleBtn" style="padding:5px 10px;min-height:34px;font-size:.8rem">🔀 Xáo trộn</button>
+        </div>
+        <div class="flashcard-box" id="flashcardBox">
+          <span class="badge badge-green" id="fcTypeBadge">Từ vựng</span>
+          <div class="fc-word" id="fcFront" lang="ru">...</div>
+          <div class="fc-meaning" id="fcBack" hidden>...</div>
+          <div class="fc-hint" id="fcHint">Chạm vào thẻ để xem nghĩa tiếng Việt / Нажми́те, что́бы переверну́ть</div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap">
+          <button type="button" class="btn" id="fcPrevBtn">← Trước</button>
+          <button type="button" class="btn btn-soft" id="fcSpeakBtn">🔊 Nghe phát âm</button>
+          <button type="button" class="btn btn-primary" id="fcNextBtn">Tiếp theo →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL CHẾ ĐỘ VÀO BẾP (COOKING MODE + TIMER + WAKE LOCK) -->
+  <dialog id="cookModal" class="cook-modal">
+    <div class="dlg-header">
+      <div>
+        <h2 id="cookTitle">🔥 Chế độ Vào Bếp / Режи́м гото́вки</h2>
+        <div id="cookRuTitle" style="font-size:1.15rem;font-weight:700;color:var(--accent)" lang="ru"></div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button type="button" class="btn btn-soft btn-icon" id="cookSpeakBtn" title="Nghe tên món tiếng Nga">🔊</button>
+        <button type="button" class="btn btn-icon" id="closeCookBtn">✕</button>
+      </div>
+    </div>
+
+    <!-- Đồng hồ đếm ngược tích hợp -->
+    <div class="timer-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--text-muted);flex-wrap:wrap;gap:6px">
+        <span>⏱ Đồng hồ bếp / Ку́хонный та́ймер</span>
+        <span id="wakeLockStatus">📱 Giữ sáng màn hình: sẵn sàng</span>
+      </div>
+      <div class="timer-display" id="timerDisplay">15:00</div>
+      <div class="timer-controls">
+        <button type="button" class="btn btn-primary" id="timerStartBtn">▶ Bắt đầu / Старт</button>
+        <button type="button" class="btn" id="timerPauseBtn">⏸ Tạm dừng</button>
+        <button type="button" class="btn" id="timerResetBtn">↺ Đặt lại</button>
+      </div>
+      <div class="timer-presets">
+        <button type="button" class="seg-btn" data-tmin="3">3p</button>
+        <button type="button" class="seg-btn" data-tmin="5">5p</button>
+        <button type="button" class="seg-btn" data-tmin="8">8p (trứng)</button>
+        <button type="button" class="seg-btn" data-tmin="10">10p</button>
+        <button type="button" class="seg-btn" data-tmin="15">15p</button>
+        <button type="button" class="seg-btn" data-tmin="20">20p</button>
+        <button type="button" class="seg-btn" id="timerDishDefaultBtn">Theo món</button>
+      </div>
+    </div>
+
+    <div id="cookMacrosRow" class="macro-bar" style="margin-bottom:14px"></div>
+
+    <div style="margin-bottom:14px">
+      <div class="setting-label">🧺 Chuẩn bị nguyên liệu (chạm để đánh dấu đã lấy) / Ингредие́нты</div>
+      <div id="cookIngredientsList"></div>
+    </div>
+
+    <div>
+      <div class="setting-label">👨‍🍳 Các bước thực hiện / Шаги́ приготовле́ния</div>
+      <div id="cookStepsList"></div>
+    </div>
+
+    <div class="dlg-footer">
+      <button type="button" class="btn" id="cancelCookBtn">Đóng / Закры́ть</button>
+      <button type="button" class="btn btn-primary" id="finishCookBtn">✅ Nấu xong! (+1 lượt nấu)</button>
+    </div>
+  </dialog>
+
+  <!-- MODAL THÊM / SỬA MÓN ĂN -->
+  <dialog id="dishModal">
+    <form id="dishForm" method="dialog" novalidate>
+      <div class="dlg-header">
+        <h2 id="modalTitle">Thêm món mới / Доба́вить блю́до</h2>
+        <button type="button" class="btn btn-icon" id="closeModalBtn">✕</button>
+      </div>
+      <input type="hidden" id="fId">
+      <div class="form-grid">
+        <div class="form-field full">
+          <label for="fVi">Tên món tiếng Việt *</label>
+          <input type="text" id="fVi" required placeholder="Ví dụ: Ức gà áp chảo tỏi">
+        </div>
+        <div class="form-field full">
+          <label for="fRu">
+            <span>Tên tiếng Nga / Назва́ние по-ру́сски</span>
+            <button type="button" class="stress-btn" id="insertStressBtn">+ Dấu nhấn ( ́ )</button>
+          </label>
+          <input type="text" id="fRu" placeholder="Ví dụ: Кури́ная гру́дка с чесноко́м" style="font-size:1.1rem">
+        </div>
+        <div class="form-field">
+          <label for="fCat">Nhóm món / Катего́рия</label>
+          <select id="fCat"></select>
+        </div>
+        <div class="form-field">
+          <label for="fDiff">Độ khó / Сло́жность</label>
+          <select id="fDiff">
+            <option value="easy">Dễ / Легко́</option>
+            <option value="medium">Vừa / Сре́дне</option>
+            <option value="hard">Khó / Сло́жно</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="fKcal">⚡ Calo ước tính (kcal)</label>
+          <input type="number" id="fKcal" min="0" max="3000" value="250">
+        </div>
+        <div class="form-field">
+          <label for="fProtein">💪 Đạm ước tính (g)</label>
+          <input type="number" id="fProtein" min="0" max="300" value="20">
+        </div>
+        <div class="form-field">
+          <label for="fTime">⏱ Thời gian (phút)</label>
+          <input type="number" id="fTime" min="1" max="480" value="20">
+        </div>
+        <div class="form-field">
+          <label for="fEmoji">Biểu tượng / Эмо́дзи</label>
+          <input type="text" id="fEmoji" value="🍲" maxlength="4">
+          <div class="emoji-picks" id="emojiPicks"></div>
+        </div>
+        <div class="form-field full">
+          <label for="fIngredients">Nguyên liệu (ngăn cách dấu phẩy)</label>
+          <input type="text" id="fIngredients" placeholder="Ức gà (кури́ная гру́дка), tỏi (чесно́к), muối (соль)">
+        </div>
+        <div class="form-field full">
+          <label for="fNote">Cách làm (mỗi bước 1 câu hoặc xuống dòng)</label>
+          <textarea id="fNote" rows="3" placeholder="Ghi các bước ngắn gọn để hiển thị đẹp trong Chế độ Vào Bếp..."></textarea>
+        </div>
+      </div>
+      <div class="checks-row">
+        <label class="check-label"><input type="checkbox" id="fLight" checked> 🌿 Ít dầu mỡ</label>
+        <label class="check-label"><input type="checkbox" id="fDone"> ✅ Đã nấu được</label>
+        <label class="check-label"><input type="checkbox" id="fFav"> ❤️ Yêu thích</label>
+      </div>
+      <div class="dlg-footer">
+        <button type="button" class="btn" id="cancelModalBtn">Hủy</button>
+        <button type="submit" class="btn btn-primary">💾 Lưu món</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL SAO LƯU & KHÔI PHỤC JSON -->
+  <dialog id="backupModal">
+    <div class="dlg-header">
+      <h2>Sao lưu toàn bộ dữ liệu / Резе́рвное копи́рование</h2>
+      <button type="button" class="btn btn-icon" id="closeBackupBtn">✕</button>
+    </div>
+    <div class="backup-box">
+      <div class="backup-item">
+        <div>
+          <h4>📤 Xuất file JSON / Э́кспорт в JSON</h4>
+          <p>Sao lưu thực đơn, tủ lạnh, lịch ăn tuần và danh sách đi chợ về máy.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="exportJsonBtn">Tải xuống JSON</button>
+      </div>
+      <div class="backup-item">
+        <div>
+          <h4>📥 Nhập file JSON / И́мпорт из JSON</h4>
+          <p>Khôi phục dữ liệu từ file sao lưu (tương thích mọi phiên bản cũ).</p>
+        </div>
+        <div>
+          <input type="file" id="importFileInput" accept=".json,application/json" hidden>
+          <button type="button" class="btn btn-soft" id="importJsonBtn">Chọn file JSON</button>
+        </div>
+      </div>
+      <div class="backup-item">
+        <div>
+          <h4>➕ Nạp thêm món tủ mẫu còn thiếu</h4>
+          <p>Bổ sung các món mặc định chưa có mà không ghi đè món của bạn.</p>
+        </div>
+        <button type="button" class="btn" id="mergeDefaultsBtn">Bổ sung món mẫu</button>
+      </div>
+      <div class="backup-item">
+        <div>
+          <h4>🔄 Khôi phục 22 món mẫu ban đầu</h4>
+          <p>Đưa danh sách món ăn về mặc định gốc.</p>
+        </div>
+        <button type="button" class="btn btn-danger" id="resetDefaultBtn">Khôi phục gốc</button>
+      </div>
+    </div>
+    <div class="dlg-footer">
+      <button type="button" class="btn" id="doneBackupBtn">Đóng / Закры́ть</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  /* ================= KHÓA LƯU TRỮ & CẤU HÌNH ================= */
+  const STORAGE_KEY = "menuMonAn_v1";
+  const THEME_KEY = "menuMonAn_theme_v1";
+  const FRIDGE_KEY = "menuMonAn_fridge_v1";
+  const PLAN_KEY = "menuMonAn_weekPlan_v1";
+  const SHOP_CHECK_KEY = "menuMonAn_shopCheck_v1";
+  const SHOP_CUSTOM_KEY = "menuMonAn_shopCustom_v1";
+  const MIGRATION_V15_KEY = "menuMonAn_migrated_v15_dishes";
+
+  const CATEGORIES = {
+    main:      { vi: "Món chính", ru: "Основно́е", icon: "🍗" },
+    soup:      { vi: "Canh & súp", ru: "Су́пы", icon: "🥣" },
+    veg:       { vi: "Rau củ", ru: "О́вощи", icon: "🥦" },
+    grain:     { vi: "Ngũ cốc", ru: "Кру́пы", icon: "🌾" },
+    breakfast: { vi: "Bữa sáng", ru: "За́втрак", icon: "🍳" },
+    snack:     { vi: "Ăn nhẹ", ru: "Переку́с", icon: "🍎" }
+  };
+
+  const DIFFICULTY = { easy: "Dễ / Легко́", medium: "Vừa / Сре́дне", hard: "Khó / Сло́жно" };
+  const PANTRY_STAPLES = ["nước", "nước sạch", "muối", "chút muối", "tiêu", "tiêu đen", "chút dầu", "dầu", "nước tương"];
+  const QUICK_EMOJIS = ["🍚","🥚","🥬","🥕","🍗","🍳","🌾","🥣","🐟","🥗","🫘","🥦","🍎","🧀","🥩","🍅","🧈","🍲","🥔","🐠"];
+
+  const WEEK_DAYS = [
+    { key: "mon", vi: "Thứ 2", ru: "Понеде́льник", jsDay: 1 },
+    { key: "tue", vi: "Thứ 3", ru: "Вто́рник", jsDay: 2 },
+    { key: "wed", vi: "Thứ 4", ru: "Среда́", jsDay: 3 },
+    { key: "thu", vi: "Thứ 5", ru: "Четве́рг", jsDay: 4 },
+    { key: "fri", vi: "Thứ 6", ru: "Пя́тница", jsDay: 5 },
+    { key: "sat", vi: "Thứ 7", ru: "Суббо́та", jsDay: 6 },
+    { key: "sun", vi: "Chủ nhật", ru: "Воскресе́нье", jsDay: 0 }
+  ];
+
+  const MEAL_SLOTS = [
+    { key: "breakfast", label: "🌅 Sáng / За́втрак" },
+    { key: "lunch",     label: "☀️ Trưa / Обе́д" },
+    { key: "dinner",    label: "🌙 Tối / У́жин" }
+  ];
+
+  // Động từ nấu ăn tiếng Nga thiết yếu có dấu nhấn trọng âm
+  const COOKING_VERBS = [
+    { ru: "вари́ть / свари́ть", vi: "Luộc, nấu sôi", ex: "Вари́ть я́йца 8 мину́т." },
+    { ru: "гото́вить на пару́", vi: "Hấp cách thủy", ex: "Гото́вить ры́бу на пару́." },
+    { ru: "туши́ть / потуши́ть", vi: "Hầm, om nhỏ lửa", ex: "Туши́ть говя́дину с овоща́ми." },
+    { ru: "запека́ть / запе́чь", vi: "Nướng lò", ex: "Запека́ть кури́ную гру́дку в духо́вке." },
+    { ru: "жа́рить без ма́сла", vi: "Áp chảo không dầu", ex: "Жа́рить на антиприга́рной сковороде́." },
+    { ru: "ре́зать / наре́зать", vi: "Thái, cắt nhỏ", ex: "Наре́зать о́вощи для сала́та." },
+    { ru: "мыть / помы́ть", vi: "Rửa sạch", ex: "Хорошо́ помы́ть рис и зе́лень." },
+    { ru: "чи́стить / почи́стить", vi: "Gọt vỏ, bóc vỏ", ex: "Почи́стить карто́фель и морко́вь." },
+    { ru: "соли́ть / посоли́ть", vi: "Nêm muối", ex: "Немно́го посоли́ть суп по вку́су." },
+    { ru: "переме́шивать", vi: "Trộn đều, đảo đều", ex: "Переме́шивать сала́т с лимо́ном." },
+    { ru: "маринова́ть", vi: "Ướp gia vị", ex: "Маринова́ть ку́рицу с чесноко́м." },
+    { ru: "кипя́тить / вскипяти́ть", vi: "Đun sôi nước", ex: "Вскипяти́ть во́ду в кастрю́ле." }
+  ];
+
+  // 22 món tủ mặc định đầy đủ calo, đạm, nguyên liệu và dấu nhấn tiếng Nga
+  const DEFAULT_DISHES = [
+    { id: 1, vi: "Cơm trắng", ru: "Варёный рис", e: "🍚", cat: "grain", time: 25, kcal: 260, protein: 5, diff: "easy", light: true, done: true, fav: false, cookCount: 1, lastCooked: "", ingredients: ["Gạo (рис)", "Nước sạch (вода́)"], note: "Vo gạo 2 lần. Cho nước theo tỉ lệ 1:1.2. Nấu chín rồi ủ thêm 10 phút cho tơi (~200g)." },
+    { id: 2, vi: "Trứng luộc", ru: "Варёные я́йца", e: "🥚", cat: "breakfast", time: 10, kcal: 155, protein: 13, diff: "easy", light: true, done: true, fav: true, cookCount: 1, lastCooked: "", ingredients: ["Trứng gà (я́йца)", "Nước (вода́)", "Chút muối (соль)"], note: "Đun nước sôi rồi hạ lửa vừa. Luộc 7–9 phút tùy độ chín lòng đào. Vớt ra ngâm nước lạnh để dễ bóc vỏ (2 quả)." },
+    { id: 3, vi: "Rau muống luộc", ru: "Варёный водяно́й шпина́т", e: "🥬", cat: "veg", time: 8, kcal: 45, protein: 3, diff: "easy", light: true, done: true, fav: false, cookCount: 1, lastCooked: "", ingredients: ["Rau muống (водяно́й шпина́т)", "Tỏi (чесно́к)", "Muối (соль)"], note: "Đun nước sôi mạnh với chút muối. Thả rau luộc nhanh 2–3 phút giữ màu xanh. Vớt ra chấm nước mắm tỏi." },
+    { id: 4, vi: "Canh rau củ", ru: "Овощно́й суп", e: "🥕", cat: "soup", time: 25, kcal: 110, protein: 4, diff: "easy", light: true, done: true, fav: false, cookCount: 1, lastCooked: "", ingredients: ["Cà rốt (морко́вь)", "Khoai tây (карто́фель)", "Bắp cải (капу́ста)", "Hành tây (лук)"], note: "Thái rau củ miếng vừa ăn. Nấu cà rốt và khoai tây trước 12 phút. Thêm bắp cải nấu thêm 6 phút, nêm muối vừa vị." },
+    { id: 5, vi: "Thịt gà luộc", ru: "Варёная ку́рица", e: "🍗", cat: "main", time: 35, kcal: 245, protein: 36, diff: "easy", light: true, done: true, fav: true, cookCount: 1, lastCooked: "", ingredients: ["Thịt gà (ку́рица)", "Gừng (имби́рь)", "Hành tây (лук)", "Muối (соль)"], note: "Cho gà vào nồi nước cùng gừng đập dập và hành tây. Luộc lửa vừa 25–30 phút, hớt bọt. Vớt ra để nguội rồi xé nhỏ (~150g)." },
+    { id: 6, vi: "Trứng chiên ít dầu", ru: "Яи́чница на антиприга́рной сковороде́", e: "🍳", cat: "breakfast", time: 8, kcal: 180, protein: 13, diff: "easy", light: true, done: true, fav: false, cookCount: 1, lastCooked: "", ingredients: ["Trứng gà (я́йца)", "Tiêu (пе́рец)", "Chút dầu (ка́пля ма́сла)"], note: "Lau chảo chống dính bằng một lớp dầu cực mỏng. Đập 2 quả trứng, hạ lửa nhỏ và đậy nắp 3–4 phút cho chín đều." },
+    { id: 7, vi: "Kiều mạch luộc", ru: "Варёная гре́чка", e: "🌾", cat: "grain", time: 20, kcal: 220, protein: 8, diff: "easy", light: true, done: false, fav: true, cookCount: 0, lastCooked: "", ingredients: ["Kiều mạch (гре́чка)", "Nước (вода́)", "Muối (соль)"], note: "Rửa sạch kiều mạch. Đổ nước tỉ lệ 1:2 kèm chút muối. Đậy nắp đun nhỏ lửa 15–20 phút đến khi cạn nước (~200g chín)." },
+    { id: 8, vi: "Cháo yến mạch", ru: "Овся́ная ка́ша", e: "🥣", cat: "breakfast", time: 10, kcal: 280, protein: 10, diff: "easy", light: true, done: false, fav: true, cookCount: 0, lastCooked: "", ingredients: ["Yến mạch (овся́нка)", "Sữa (молоко́)", "Chuối (бана́н)"], note: "Đun yến mạch với nước hoặc sữa ở lửa nhỏ 5–7 phút, khuấy nhẹ. Tắt bếp và thêm chuối hoặc táo cắt lát." },
+    { id: 9, vi: "Ức gà áp chảo/nướng", ru: "Кури́ная гру́дка (гриль/духо́вка)", e: "🍗", cat: "main", time: 25, kcal: 275, protein: 46, diff: "medium", light: true, done: false, fav: true, cookCount: 0, lastCooked: "", ingredients: ["Ức gà (кури́ная гру́дка)", "Tỏi (чесно́к)", "Tiêu (пе́рец)", "Muối (соль)"], note: "Khứa nhẹ miếng ức gà, ướp muối, tiêu, tỏi 15 phút. Áp chảo chống dính mỗi mặt 5 phút hoặc nướng lò 200°C trong 18–20 phút (~180g)." },
+    { id: 10, vi: "Cá hấp gừng", ru: "Ры́ба на пару́ с имбирём", e: "🐟", cat: "main", time: 20, kcal: 210, protein: 34, diff: "medium", light: true, done: false, fav: false, cookCount: 0, lastCooked: "", ingredients: ["Cá phi lê (филе́ ры́бы)", "Gừng (имби́рь)", "Hành lá (зелёный лук)", "Nước tương (со́евый со́ус)"], note: "Lót gừng sợi và hành lá dưới đĩa cá. Hấp cách thủy 10–15 phút đến khi thịt cá chín trắng. Rưới ít nước tương khi còn nóng (~160g)." },
+    { id: 11, vi: "Salad rau củ", ru: "Овощно́й сала́т", e: "🥗", cat: "veg", time: 10, kcal: 95, protein: 3, diff: "easy", light: true, done: false, fav: false, cookCount: 0, lastCooked: "", ingredients: ["Cà chua (помидо́ры)", "Dưa chuột (огурцы́)", "Rau xanh (зе́лень)", "Chanh (лимо́н)"], note: "Rửa sạch rau củ và thái miếng vừa ăn. Trộn đều với nước cốt chanh, chút muối và 1 thìa nhỏ dầu oliu." },
+    { id: 12, vi: "Súp đậu lăng", ru: "Суп из чечеви́цы", e: "🫘", cat: "soup", time: 30, kcal: 230, protein: 15, diff: "medium", light: true, done: false, fav: false, cookCount: 0, lastCooked: "", ingredients: ["Đậu lăng (чечеви́ца)", "Cà rốt (морко́вь)", "Hành tây (лук)", "Tỏi (чесно́к)"], note: "Rửa sạch đậu lăng. Cho đậu lăng, cà rốt, hành tây vào nồi nước sôi. Ninh nhỏ lửa 20–25 phút cho mềm nhừ rồi nêm nhẹ." },
+    { id: 13, vi: "Rau củ hấp", ru: "О́вощи на пару́", e: "🥦", cat: "veg", time: 15, kcal: 85, protein: 4, diff: "easy", light: true, done: false, fav: false, cookCount: 0, lastCooked: "", ingredients: ["Bông cải xanh (бро́кколи)", "Cà rốt (морко́вь)", "Đậu cô ve (стручко́вая фасо́ль)"], note: "Cắt bông cải và cà rốt đều nhau. Hấp cách thủy 8–10 phút để giữ độ giòn ngọt và tối đa vitamin." },
+    { id: 14, vi: "Sữa chua + trái cây", ru: "Йо́гурт с фру́ктами", e: "🍎", cat: "snack", time: 3, kcal: 185, protein: 10, diff: "easy", light: true, done: false, fav: false, cookCount: 0, lastCooked: "", ingredients: ["Sữa chua không đường (натура́льный йо́гурт)", "Chuối (бана́н)", "Táo (я́блоко)"], note: "Cắt táo và chuối thành miếng nhỏ. Trộn cùng sữa chua không đường, rất hợp ăn nhẹ sau tập." },
+    { id: 15, vi: "Phô mai tươi (Tvorog) + chuối", ru: "Творо́г с бана́ном", e: "🧀", cat: "snack", time: 5, kcal: 260, protein: 28, diff: "easy", light: true, done: true, fav: true, cookCount: 1, lastCooked: "", ingredients: ["Phô mai tươi 5% (творо́г 5%)", "Chuối (бана́н)", "Sữa chua không đường (натура́льный йо́гурт)"], note: "Cho 180g творог ra bát. Thêm nửa quả chuối thái lát và 1 thìa sữa chua không đường. Trộn đều để nạp đạm nhanh sau tập." },
+    { id: 16, vi: "Ức gà xào bông cải xanh ít dầu", ru: "Кури́ная гру́дка с бро́кколи", e: "🥦", cat: "main", time: 20, kcal: 310, protein: 42, diff: "easy", light: true, done: true, fav: true, cookCount: 1, lastCooked: "", ingredients: ["Ức gà (кури́ная гру́дка)", "Bông cải xanh (бро́кколи)", "Tỏi (чесно́к)", "Nước tương (со́евый со́ус)"], note: "Chần sơ bông cải xanh 2 phút. Áp chảo ức gà với 2 thìa nước lọc thay dầu. Cho bông cải, tỏi băm và nước tương vào đảo nhanh 3 phút." },
+    { id: 17, vi: "Thịt bò hầm cà rốt khoai tây", ru: "Тушёная говя́дина с овоща́ми", e: "🥩", cat: "main", time: 45, kcal: 360, protein: 35, diff: "medium", light: true, done: false, fav: true, cookCount: 0, lastCooked: "", ingredients: ["Thịt bò nạc (по́стная говя́дина)", "Cà rốt (морко́вь)", "Khoai tây (карто́фель)", "Hành tây (лук)"], note: "Chần sơ thịt bò cho sạch bọt. Hầm nhỏ lửa 30 phút cho mềm. Thêm cà rốt, khoai tây vào ninh tiếp 15 phút rồi nêm nhẹ." },
+    { id: 18, vi: "Trứng bác cà chua ít dầu", ru: "Яи́чница-болта́нка с помидо́рами", e: "🍅", cat: "breakfast", time: 10, kcal: 215, protein: 15, diff: "easy", light: true, done: true, fav: false, cookCount: 1, lastCooked: "", ingredients: ["Trứng gà (я́йца)", "Cà chua (помидо́ры)", "Hành lá (зелёный лук)", "Muối (соль)"], note: "Đảo mềm cà chua với 1 thìa nước trên chảo chống dính. Đổ 2 quả trứng đánh tan vào đảo nhẹ tay đến khi chín mềm, rắc hành lá." },
+    { id: 19, vi: "Cá hồi / cá thu áp chảo chanh", ru: "Ры́ба на сковороде́ с лимо́ном", e: "🐠", cat: "main", time: 15, kcal: 330, protein: 32, diff: "easy", light: true, done: false, fav: true, cookCount: 0, lastCooked: "", ingredients: ["Cá hồi / cá thu (лосо́сь / ску́мбрия)", "Chanh (лимо́н)", "Tiêu đen (чёрный пе́рец)", "Thì là (укро́п)"], note: "Ướp cá với tiêu và muối, không cần thêm dầu vì cá đã có omega-3 tự nhiên. Áp chảo mặt da 4 phút, lật mặt 3 phút rồi vắt chanh." },
+    { id: 20, vi: "Đậu phụ sốt cà chua ít dầu", ru: "То́фу в тома́тном со́усе", e: "🧈", cat: "main", time: 15, kcal: 220, protein: 18, diff: "easy", light: true, done: true, fav: false, cookCount: 1, lastCooked: "", ingredients: ["Đậu phụ (то́фу)", "Cà chua (помидо́ры)", "Hành lá (зелёный лук)", "Tỏi (чесно́к)"], note: "Cắt đậu miếng vuông, áp chảo chống dính cho se mặt. Đun cà chua băm với chút nước lọc thành sốt. Om đậu phụ trong sốt 7 phút rồi rắc hành." },
+    { id: 21, vi: "Súp gà nấm thanh đạm", ru: "Кури́ный суп с гриба́ми", e: "🍲", cat: "soup", time: 30, kcal: 240, protein: 26, diff: "easy", light: true, done: false, fav: false, cookCount: 0, lastCooked: "", ingredients: ["Ức gà (кури́ная гру́дка)", "Nấm mỡ (шампиньо́ны)", "Cà rốt (морко́вь)", "Hành lá (зелёный лук)"], note: "Nấu nước dùng từ ức gà thái hạt lựu, hớt bọt kỹ. Thêm nấm mỡ và cà rốt đun thêm 12 phút. Rắc hành lá trước khi ăn." },
+    { id: 22, vi: "Khoai tây luộc thì là", ru: "Варёный карто́фель с укро́пом", e: "🥔", cat: "grain", time: 20, kcal: 190, protein: 4, diff: "easy", light: true, done: true, fav: false, cookCount: 1, lastCooked: "", ingredients: ["Khoai tây (карто́фель)", "Thì là (укро́п)", "Muối (соль)"], note: "Gọt vỏ, cắt miếng vừa ăn. Luộc khoai 15–20 phút đến khi xiên đũa mềm. Chắt cạn nước và xóc đều với muối, thì là thái nhỏ (~220g)." }
+  ];
+
+  /* ================= TRẠNG THÁI ỨNG DỤNG ================= */
+  let dishes = [];
+  let fridgeSet = new Set();
+  let weekPlan = {};       // { mon: { breakfast: dishId, lunch: dishId, dinner: dishId }, ... }
+  let shopChecked = new Set();
+  let customShopItems = []; // [{ id, label }]
+
+  let activeView = "menu";
+  let activeCategory = "all";
+  let assistantState = { maxTime: 999, goal: "balanced", cat: "all", lightOnly: true, ignoreStaples: true, spotlightId: null };
+  let vocabMode = "list";
+  let fcList = [];
+  let fcIndex = 0;
+  let fcFlipped = false;
+
+  // Trạng thái Chế độ Vào Bếp (Timer & Wake Lock)
+  let cookDishId = null;
+  let timerTotalSec = 900;
+  let timerLeftSec = 900;
+  let timerInterval = null;
+  let wakeLockObj = null;
+
+  let deferredInstallPrompt = null;
+  let toastTimer = null;
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const normalizeSearch = s => String(s ?? "").replace(/\u0301/g, "").toLowerCase().trim();
+
+  function getIngredientKey(rawLabel) {
+    const coreVi = String(rawLabel ?? "").split("(")[0].trim().toLowerCase().replace(/\s+/g, " ");
+    if (coreVi === "trứng") return "trứng gà";
+    if (coreVi === "hành") return "hành tây";
+    if (coreVi === "gừng sợi") return "gừng";
+    if (coreVi === "thì là tươi") return "thì là";
+    if (coreVi === "sữa chua" || coreVi === "sữa chua không đường") return "sữa chua không đường";
+    return coreVi || normalizeSearch(rawLabel);
+  }
+
+  function isPantryStaple(key) { return PANTRY_STAPLES.includes(key); }
+
+  function normalizeDish(raw, fallbackId) {
+    const ingArray = Array.isArray(raw.ingredients)
+      ? raw.ingredients.map(x => String(x).trim()).filter(Boolean)
+      : (typeof raw.ingredients === "string" ? raw.ingredients.split(",").map(x => x.trim()).filter(Boolean) : []);
+    const kcalVal = raw.kcal !== undefined && raw.kcal !== "" && Number.isFinite(Number(raw.kcal)) ? Math.max(0, Math.round(Number(raw.kcal))) : 0;
+    const proVal = raw.protein !== undefined && raw.protein !== "" && Number.isFinite(Number(raw.protein)) ? Math.max(0, Math.round(Number(raw.protein))) : 0;
+
+    return {
+      id: raw.id ?? fallbackId ?? (Date.now() + Math.floor(Math.random() * 1000)),
+      vi: String(raw.vi ?? "Món chưa đặt tên").trim(),
+      ru: String(raw.ru ?? "").trim(),
+      e: String(raw.e || "🍲").slice(0, 4),
+      cat: CATEGORIES[raw.cat] ? raw.cat : "main",
+      time: Math.max(1, Number(raw.time) || 15),
+      kcal: kcalVal,
+      protein: proVal,
+      diff: DIFFICULTY[raw.diff] ? raw.diff : "easy",
+      light: raw.light !== undefined ? Boolean(raw.light) : true,
+      done: Boolean(raw.done),
+      fav: Boolean(raw.fav),
+      cookCount: Math.max(0, Number(raw.cookCount) || (raw.done ? 1 : 0)),
+      lastCooked: String(raw.lastCooked ?? ""),
+      ingredients: ingArray,
+      note: String(raw.note ?? "").trim()
+    };
+  }
+
+  function ensureEmptyWeekPlan() {
+    const p = {};
+    WEEK_DAYS.forEach(d => { p[d.key] = { breakfast: "", lunch: "", dinner: "" }; });
+    return p;
+  }
+
+  /* ================= LƯU TRỮ LOCALSTORAGE AN TOÀN ================= */
+  function loadData() {
+    try {
+      const f = JSON.parse(localStorage.getItem(FRIDGE_KEY) || "[]");
+      if (Array.isArray(f)) fridgeSet = new Set(f.map(x => String(x).toLowerCase()));
+    } catch (e) {}
+
+    try {
+      const p = JSON.parse(localStorage.getItem(PLAN_KEY) || "null");
+      weekPlan = ensureEmptyWeekPlan();
+      if (p && typeof p === "object") {
+        WEEK_DAYS.forEach(d => {
+          if (p[d.key]) {
+            MEAL_SLOTS.forEach(m => { weekPlan[d.key][m.key] = p[d.key][m.key] || ""; });
+          }
+        });
+      }
+    } catch (e) { weekPlan = ensureEmptyWeekPlan(); }
+
+    try {
+      const sc = JSON.parse(localStorage.getItem(SHOP_CHECK_KEY) || "[]");
+      if (Array.isArray(sc)) shopChecked = new Set(sc);
+      const cs = JSON.parse(localStorage.getItem(SHOP_CUSTOM_KEY) || "[]");
+      if (Array.isArray(cs)) customShopItems = cs;
+    } catch (e) {}
+
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const defMap = new Map(DEFAULT_DISHES.map(d => [d.vi.toLowerCase(), d]));
+          dishes = parsed.map((item, idx) => {
+            const norm = normalizeDish(item, idx + 1);
+            const def = defMap.get(norm.vi.toLowerCase());
+            if (def) {
+              if (norm.ingredients.length === 0) norm.ingredients = [...def.ingredients];
+              if (norm.ru && !norm.ru.includes("\u0301") && def.ru.includes("\u0301")) norm.ru = def.ru;
+              if (item.kcal === undefined) norm.kcal = def.kcal;
+              if (item.protein === undefined) norm.protein = def.protein;
+            }
+            return norm;
+          });
+          if (!localStorage.getItem(MIGRATION_V15_KEY)) {
+            const names = new Set(dishes.map(d => d.vi.toLowerCase()));
+            let added = 0;
+            DEFAULT_DISHES.forEach(def => {
+              if (!names.has(def.vi.toLowerCase())) {
+                dishes.push({ ...def, id: Date.now() + added + 100, ingredients: [...def.ingredients] });
+                added++;
+              }
+            });
+            localStorage.setItem(MIGRATION_V15_KEY, "1");
+          }
+          saveData();
+          return;
+        }
+      }
+    } catch (e) {}
+
+    dishes = DEFAULT_DISHES.map(d => ({ ...d, ingredients: [...d.ingredients] }));
+    try { localStorage.setItem(MIGRATION_V15_KEY, "1"); } catch (e) {}
+    saveData();
+  }
+
+  function saveData() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(dishes)); } catch (e) { showToast("⚠️ Lỗi lưu trữ / Оши́бка сохране́ния"); } }
+  function saveFridge() { try { localStorage.setItem(FRIDGE_KEY, JSON.stringify([...fridgeSet])); } catch (e) {} }
+  function savePlan() { try { localStorage.setItem(PLAN_KEY, JSON.stringify(weekPlan)); } catch (e) {} }
+  function saveShoppingState() {
+    try {
+      localStorage.setItem(SHOP_CHECK_KEY, JSON.stringify([...shopChecked]));
+      localStorage.setItem(SHOP_CUSTOM_KEY, JSON.stringify(customShopItems));
+    } catch (e) {}
+  }
+
+  /* ================= CHỦ ĐỀ SÁNG / TỐI & PWA ================= */
+  function initTheme() {
+    let saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(saved || (prefersDark ? "dark" : "light"));
+  }
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    $("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+  }
+  function toggleTheme() {
+    applyTheme((document.documentElement.getAttribute("data-theme") || "light") === "dark" ? "light" : "dark");
+  }
+
+  // Đăng ký Service Worker & nút cài PWA/APK trên tablet
+  function initPWA() {
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      $("installPwaBtn").hidden = false;
+    });
+    $("installPwaBtn").onclick = async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const res = await deferredInstallPrompt.userChoice;
+      if (res?.outcome === "accepted") showToast("📲 Đang cài Bếp Kiên Trì lên màn hình chính!");
+      deferredInstallPrompt = null;
+      $("installPwaBtn").hidden = true;
+    };
+  }
+
+  /* ================= TOAST, PHÁT ÂM NGA & ÂM THANH BÁO HẾT GIỜ ================= */
+  function showToast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function speakRussian(text) {
+    if (!text) return;
+    if (!("speechSynthesis" in window)) {
+      showToast("Trình duyệt không hỗ trợ đọc giọng nói / Озву́чка недосту́пна");
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text.replace(/\u0301/g, ""));
+      utter.lang = "ru-RU";
+      utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    } catch (e) { showToast("Không phát được âm thanh"); }
+  }
+
+  function playTimerDoneBeep() {
+    try {
+      if (navigator.vibrate) navigator.vibrate([250, 120, 250, 120, 400]);
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      [0, 0.25, 0.5].forEach(offset => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 880;
+        gain.gain.setValueAtTime(0.18, ctx.currentTime + offset);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.2);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + offset);
+        osc.stop(ctx.currentTime + offset + 0.22);
+      });
+    } catch (e) {}
+  }
+
+  function recordCook(dishId) {
+    const d = dishes.find(x => String(x.id) === String(dishId));
+    if (!d) return;
+    d.cookCount = (d.cookCount || 0) + 1;
+    d.done = true;
+    d.lastCooked = new Date().toLocaleDateString("vi-VN");
+    saveData();
+    renderAll();
+    showToast(`🔥 Tuyệt vời! "${d.vi}" (+${d.protein}g đạm) / Отли́чно!`);
+  }
+
+  /* ================= ĐIỀU HƯỚNG 4 TAB ================= */
+  function switchView(viewName) {
+    activeView = viewName;
+    $("viewMenu").hidden = viewName !== "menu";
+    $("viewAssistant").hidden = viewName !== "assistant";
+    $("viewPlanner").hidden = viewName !== "planner";
+    $("viewVocab").hidden = viewName !== "vocab";
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.view === viewName);
+    });
+    if (viewName === "assistant") renderAssistant();
+    if (viewName === "planner") renderPlanner();
+    if (viewName === "vocab") renderVocab();
+  }
+
+  /* ================= TAB 1: THỰC ĐƠN & DASHBOARD ================= */
+  function renderDashboard() {
+    const total = dishes.length;
+    const doneCount = dishes.filter(d => d.done).length;
+    const pct = total ? Math.round((doneCount / total) * 100) : 0;
+    const totalCooks = dishes.reduce((sum, d) => sum + (d.cookCount || 0), 0);
+    const healthyPct = total ? Math.round((dishes.filter(d => d.light).length / total) * 100) : 0;
+    const favCount = dishes.filter(d => d.fav).length;
+    const highProCount = dishes.filter(d => (d.protein || 0) >= 20).length;
+    const avgPro = total ? Math.round(dishes.reduce((s, d) => s + (d.protein || 0), 0) / total) : 0;
+    const avgKcal = total ? Math.round(dishes.reduce((s, d) => s + (d.kcal || 0), 0) / total) : 0;
+
+    const circumference = 226.19;
+    $("ringFg").style.strokeDashoffset = circumference - (circumference * pct) / 100;
+    $("ringPct").textContent = `${pct}%`;
+    $("ringDetail").textContent = `${doneCount} / ${total} món đã thạo`;
+    $("ringHealthy").textContent = `🌿 ${healthyPct}% ít dầu mỡ`;
+
+    $("kpiDone").textContent = `${doneCount}/${total}`;
+    $("kpiCooks").textContent = totalCooks;
+    $("kpiHighPro").textContent = `${highProCount} món`;
+    $("kpiAvgPro").textContent = `TB ${avgPro}g đạm / món`;
+    $("kpiFav").textContent = favCount;
+    $("kpiAvgKcal").textContent = `TB ${avgKcal} kcal / món`;
+
+    $("tabMenuCount").textContent = total;
+    $("tabFridgeCount").textContent = fridgeSet.size;
+    $("tabShopCount").textContent = buildShoppingItems().filter(i => !shopChecked.has(i.key)).length;
+    $("tabVocabCount").textContent = buildVocabList().length;
+  }
+
+  function renderCategoryChips() {
+    const counts = { all: dishes.length };
+    Object.keys(CATEGORIES).forEach(k => { counts[k] = 0; });
+    dishes.forEach(d => { if (counts[d.cat] !== undefined) counts[d.cat]++; });
+    const allItems = [["all", { vi: "Tất cả", ru: "Все", icon: "🍽️" }], ...Object.entries(CATEGORIES)];
+
+    $("categoryChips").innerHTML = allItems.map(([key, info]) => `
+      <button type="button" class="chip ${activeCategory === key ? "active" : ""}" data-cat="${key}">
+        <span>${info.icon} ${info.vi} / ${info.ru}</span>
+        <span class="count">${counts[key] ?? 0}</span>
+      </button>
+    `).join("");
+
+    $("categoryChips").querySelectorAll(".chip").forEach(btn => {
+      btn.onclick = () => { activeCategory = btn.dataset.cat; renderAll(); };
+    });
+  }
+
+  function getFilteredDishes() {
+    const q = normalizeSearch($("searchInput").value);
+    const st = $("statusFilter").value;
+    const sortBy = $("sortSelect").value;
+    const filtered = dishes.filter(d => {
+      if (activeCategory !== "all" && d.cat !== activeCategory) return false;
+      if (st === "done" && !d.done) return false;
+      if (st === "todo" && d.done) return false;
+      if (st === "highProtein" && (d.protein || 0) < 20) return false;
+      if (st === "fav" && !d.fav) return false;
+      if (st === "light" && !d.light) return false;
+      if (q && !normalizeSearch(`${d.vi} ${d.ru} ${d.ingredients.join(" ")} ${d.note}`).includes(q)) return false;
+      return true;
+    });
+    if (sortBy === "highProtein") filtered.sort((a, b) => (b.protein || 0) - (a.protein || 0));
+    else if (sortBy === "lowKcal") filtered.sort((a, b) => (a.kcal || 0) - (b.kcal || 0));
+    else if (sortBy === "fast") filtered.sort((a, b) => a.time - b.time);
+    else if (sortBy === "mostCooked") filtered.sort((a, b) => b.cookCount - a.cookCount);
+    else if (sortBy === "newest") filtered.sort((a, b) => Number(b.id) - Number(a.id));
+    return filtered;
+  }
+
+  function renderDishGrid() {
+    const list = getFilteredDishes();
+    $("resultSummary").textContent = `Hiển thị / Показа́но: ${list.length} / ${dishes.length} món`;
+    if (!list.length) {
+      $("dishGrid").innerHTML = `<div class="empty-state"><div style="font-size:2.1rem">🍽️</div><strong>Không tìm thấy món phù hợp / Ничего́ не на́йдено</strong></div>`;
+      return;
+    }
+
+    $("dishGrid").innerHTML = list.map(d => {
+      const catInfo = CATEGORIES[d.cat] || CATEGORIES.main;
+      const ingHtml = d.ingredients.length ? `<div class="ing-list">${d.ingredients.map(i => `<span class="ing-tag">• ${esc(i)}</span>`).join("")}</div>` : "";
+      const isHighPro = (d.protein || 0) >= 20;
+
+      return `
+        <article class="dish-card ${d.done ? "is-done" : ""}">
+          <div class="card-head">
+            <div class="dish-emoji">${esc(d.e)}</div>
+            <div class="card-head-right">
+              <button type="button" class="pill-btn ${d.fav ? "fav-on" : ""}" data-fav="${d.id}">${d.fav ? "❤️" : "🤍"}</button>
+              <span class="badge ${d.done ? "badge-green" : "badge-gold"}">${d.done ? "✅ Đã thạo" : "🎯 Muốn học"}</span>
+            </div>
+          </div>
+          <h3 class="dish-title-vi">${esc(d.vi)}</h3>
+          ${d.ru ? `<div class="dish-ru-row"><div class="dish-title-ru" lang="ru">${esc(d.ru)}</div><button type="button" class="speak-btn" data-speak="${esc(d.ru)}">🔊</button></div>` : ""}
+          <div class="macro-bar">
+            <div class="macro-pill macro-kcal"><span>⚡ ${esc(d.kcal || 0)} kcal</span><span class="macro-label">ккал</span></div>
+            <div class="macro-pill macro-pro"><span>💪 ${esc(d.protein || 0)}g đạm</span><span class="macro-label">бело́к</span></div>
+          </div>
+          <div class="badges">
+            <span class="badge">⏱ ${esc(d.time)}p</span>
+            <span class="badge">${catInfo.icon} ${catInfo.vi}</span>
+            ${isHighPro ? `<span class="badge badge-blue">🏋️ Giàu đạm</span>` : ""}
+            ${d.light ? `<span class="badge badge-green">🌿 Ít dầu</span>` : ""}
+          </div>
+          ${(d.ingredients.length || d.note) ? `
+            <details class="recipe-box">
+              <summary>📋 Nguyên liệu (${d.ingredients.length}) & Cách làm</summary>
+              ${ingHtml}
+              ${d.note ? `<p class="recipe-note">${esc(d.note)}</p>` : ""}
+            </details>` : ""}
+          <div class="card-footer">
+            <div class="cook-row">
+              <span>🔥 Đã nấu: <strong>${d.cookCount}</strong> lần</span>
+              <span>${d.lastCooked ? `Gần nhất: ${esc(d.lastCooked)}` : DIFFICULTY[d.diff]}</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary" data-cookmode="${d.id}">👨‍🍳 Vào bếp</button>
+              <button type="button" class="btn btn-soft" data-cook="${d.id}">+1 Đã nấu</button>
+              <button type="button" class="btn btn-icon" data-edit="${d.id}" title="Sửa">✏️</button>
+              <button type="button" class="btn btn-danger btn-icon" data-del="${d.id}" title="Xóa">🗑</button>
+            </div>
+          </div>
+        </article>`;
+    }).join("");
+
+    $("dishGrid").querySelectorAll("[data-speak]").forEach(b => b.onclick = () => speakRussian(b.dataset.speak));
+    $("dishGrid").querySelectorAll("[data-cookmode]").forEach(b => b.onclick = () => openCookMode(b.dataset.cookmode));
+    $("dishGrid").querySelectorAll("[data-cook]").forEach(b => b.onclick = () => recordCook(b.dataset.cook));
+    $("dishGrid").querySelectorAll("[data-edit]").forEach(b => b.onclick = () => openDishModal(b.dataset.edit));
+    $("dishGrid").querySelectorAll("[data-fav]").forEach(b => b.onclick = () => {
+      const d = dishes.find(x => String(x.id) === b.dataset.fav);
+      if (!d) return; d.fav = !d.fav; saveData(); renderAll();
+      showToast(d.fav ? "❤️ Đã thích / В избра́нном" : "Đã bỏ yêu thích");
+    });
+    $("dishGrid").querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+      const d = dishes.find(x => String(x.id) === b.dataset.del);
+      if (!d) return;
+      if (confirm(`Xóa món "${d.vi}"? / Удали́ть "${d.ru || d.vi}"?`)) {
+        dishes = dishes.filter(x => String(x.id) !== b.dataset.del);
+        saveData(); renderAll(); showToast("🗑 Đã xóa món");
+      }
+    });
+  }
+
+  /* ================= TAB 2: TRỢ LÝ "HÔM NAY ĂN GÌ?" & TỦ LẠNH ================= */
+  function getAllFridgeIngredients() {
+    const map = new Map();
+    dishes.forEach(d => d.ingredients.forEach(raw => {
+      const key = getIngredientKey(raw);
+      if (!key || (assistantState.ignoreStaples && isPantryStaple(key))) return;
+      if (!map.has(key)) map.set(key, { key, label: raw, freq: 1 });
+      else {
+        const item = map.get(key);
+        item.freq++;
+        if (!item.label.includes("(") && raw.includes("(")) item.label = raw;
+      }
+    }));
+    return [...map.values()].sort((a, b) => b.freq - a.freq || a.key.localeCompare(b.key, "vi"));
+  }
+
+  function evaluateDishesForToday() {
+    const todayStr = new Date().toLocaleDateString("vi-VN");
+    const hasFridge = fridgeSet.size > 0;
+    const results = [];
+
+    dishes.forEach(d => {
+      if (assistantState.cat !== "all" && d.cat !== assistantState.cat) return;
+      if (assistantState.lightOnly && !d.light) return;
+      if (d.time > assistantState.maxTime) return;
+
+      const relevantIngs = d.ingredients.filter(raw => !(assistantState.ignoreStaples && isPantryStaple(getIngredientKey(raw))));
+      const matchedIngs = [], missingIngs = [];
+      relevantIngs.forEach(raw => {
+        if (fridgeSet.has(getIngredientKey(raw))) matchedIngs.push(raw);
+        else missingIngs.push(raw);
+      });
+      const ingRatio = relevantIngs.length ? matchedIngs.length / relevantIngs.length : 1;
+
+      let score = 0;
+      const reasons = [];
+      if (hasFridge) {
+        score += Math.round(ingRatio * 45);
+        if (ingRatio === 1) { score += 10; reasons.push("✅ Đủ 100% đồ"); }
+        else if (matchedIngs.length > 0) reasons.push(`🧊 Có ${matchedIngs.length}/${relevantIngs.length} món`);
+      } else score += 38;
+
+      const pro = d.protein || 0, kcal = d.kcal || 0;
+      if (assistantState.goal === "workout") {
+        if (pro >= 30) { score += 30; reasons.push(`💪 Đạm cao (${pro}g)`); }
+        else if (pro >= 20) { score += 23; reasons.push(`💪 ${pro}g đạm`); }
+        else if (pro >= 12) score += 12;
+      } else if (assistantState.goal === "light") {
+        if (kcal > 0 && kcal <= 200) { score += 30; reasons.push(`🌿 Rất nhẹ (${kcal} kcal)`); }
+        else if (kcal <= 260) { score += 22; reasons.push(`🌿 ${kcal} kcal`); }
+        else score += 8;
+      } else if (assistantState.goal === "learn") {
+        if (!d.done) { score += 30; reasons.push("🎯 Món muốn học"); }
+        else score += 10;
+      } else {
+        if (d.light) score += 10;
+        if (pro >= 15) { score += 10; reasons.push(`💪 ${pro}g đạm`); }
+        if (!d.done) { score += 8; reasons.push("✨ Nên thử"); } else score += 7;
+      }
+
+      if (d.time <= 15) { score += 9; reasons.push(`⚡ ${d.time}p`); }
+      else if (d.time <= 25) score += 6; else score += 3;
+      if (d.light) score += 5;
+      if (d.fav) { score += 5; reasons.push("❤️ Món tủ"); }
+      if (d.lastCooked === todayStr) score -= 12;
+
+      results.push({ dish: d, score: Math.max(10, Math.min(100, score)), ingRatio, matchedIngs, missingIngs, totalRelevant: relevantIngs.length, reasons: reasons.slice(0, 3) });
+    });
+
+    results.sort((a, b) => b.score - a.score || b.ingRatio - a.ingRatio || a.dish.time - b.dish.time);
+    return results;
+  }
+
+  function renderFridgeChips() {
+    const q = normalizeSearch($("fridgeSearch").value);
+    const allIngs = getAllFridgeIngredients();
+    const visible = q ? allIngs.filter(i => normalizeSearch(i.label).includes(q)) : allIngs;
+    $("fridgeChips").innerHTML = visible.length ? visible.map(item => {
+      const isSel = fridgeSet.has(item.key);
+      return `<button type="button" class="ing-pill ${isSel ? "selected" : ""}" data-ing="${esc(item.key)}">${isSel ? "✓" : "+"} ${esc(item.label)}</button>`;
+    }).join("") : `<span style="font-size:.83rem;color:var(--text-muted)">Không thấy nguyên liệu / Не на́йдено</span>`;
+
+    $("fridgeChips").querySelectorAll(".ing-pill").forEach(btn => btn.onclick = () => {
+      const k = btn.dataset.ing;
+      if (fridgeSet.has(k)) fridgeSet.delete(k); else fridgeSet.add(k);
+      saveFridge(); assistantState.spotlightId = null; renderDashboard(); renderAssistant();
+    });
+    $("fridgeSelectedInfo").textContent = `Đã chọn / Вы́брано: ${fridgeSet.size} nguyên liệu`;
+  }
+
+  function pickSmartSuggestion(ranked, forceNext = false) {
+    if (!ranked.length) return null;
+    if (!forceNext && assistantState.spotlightId) {
+      const ex = ranked.find(r => String(r.dish.id) === String(assistantState.spotlightId));
+      if (ex) return ex;
+    }
+    const topScore = ranked[0].score;
+    const pool = ranked.filter((r, i) => i < 5 && (topScore - r.score) <= 18);
+    let cands = pool;
+    if (forceNext && pool.length > 1 && assistantState.spotlightId) {
+      cands = pool.filter(r => String(r.dish.id) !== String(assistantState.spotlightId));
+    }
+    const chosen = forceNext ? cands[Math.floor(Math.random() * cands.length)] : ranked[0];
+    assistantState.spotlightId = chosen.dish.id;
+    return chosen;
+  }
+
+  function renderSpotlight(ranked, forceNext = false) {
+    const pick = pickSmartSuggestion(ranked, forceNext);
+    const box = $("spotlightCard");
+    if (!pick) {
+      box.innerHTML = `<div style="text-align:center;padding:24px 8px;color:var(--text-muted)"><div style="font-size:2rem">🤔</div><strong>Không có món khớp tiêu chí</strong><br><button type="button" class="btn btn-primary" id="resetAstBtn" style="margin-top:10px">Đặt lại bộ lọc</button></div>`;
+      $("resetAstBtn").onclick = () => {
+        assistantState = { maxTime: 999, goal: "balanced", cat: "all", lightOnly: false, ignoreStaples: true, spotlightId: null };
+        syncAssistantControlsUI(); renderAssistant();
+      };
+      return;
+    }
+    const d = pick.dish, hasFridge = fridgeSet.size > 0;
+    const matchText = hasFridge
+      ? (pick.missingIngs.length === 0 ? "✅ Đủ nguyên liệu nấu ngay! / Все проду́кты есть!" : `🧩 Thiếu ${pick.missingIngs.length}: ${pick.missingIngs.map(x => x.split("(")[0].trim()).join(", ")}`)
+      : "💡 Tick đồ đang có trong tủ lạnh ở bên trái để gợi ý chính xác hơn.";
+
+    box.innerHTML = `
+      <div class="spotlight-top">
+        <span class="score-pill">✨ Phù hợp ${pick.score}% · Лу́чший вы́бор</span>
+        <button type="button" class="btn btn-gold" id="rerollBtn" style="padding:6px 11px;min-height:36px;font-size:.8rem">🎲 Đổi gợi ý</button>
+      </div>
+      <div class="spotlight-hero">
+        <div class="spotlight-emoji">${esc(d.e)}</div>
+        <div style="min-width:0;flex:1">
+          <div style="font-size:.78rem;color:var(--text-muted);font-weight:600">Đề xuất hôm nay / Предлага́ю:</div>
+          <h3 class="dish-title-vi" style="font-size:1.22rem;margin-top:2px">${esc(d.vi)}</h3>
+        </div>
+      </div>
+      ${d.ru ? `<div class="dish-ru-row"><div class="dish-title-ru" lang="ru">${esc(d.ru)}</div><button type="button" class="speak-btn" id="spotSpeakBtn">🔊</button></div>` : ""}
+      <div class="macro-bar">
+        <div class="macro-pill macro-kcal"><span>⚡ ${esc(d.kcal || 0)} kcal</span><span class="macro-label">ккал</span></div>
+        <div class="macro-pill macro-pro"><span>💪 ${esc(d.protein || 0)}g đạm</span><span class="macro-label">бело́к</span></div>
+      </div>
+      <div class="spotlight-reasons">
+        <span class="badge">⏱ ${esc(d.time)}p</span>
+        ${pick.reasons.map(r => `<span class="badge badge-green">${esc(r)}</span>`).join("")}
+      </div>
+      <div style="font-size:.84rem;padding:9px 11px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--line)">${esc(matchText)}</div>
+      <div class="spotlight-actions">
+        <button type="button" class="btn btn-primary" id="spotCookModeBtn">👨‍🍳 Bắt đầu nấu ngay</button>
+        <button type="button" class="btn btn-soft" id="spotCookBtn">🔥 Chốt +1 Đã nấu</button>
+      </div>`;
+
+    $("rerollBtn").onclick = () => { renderSpotlight(ranked, true); showToast("🎲 Đã đổi gợi ý mới!"); };
+    if ($("spotSpeakBtn")) $("spotSpeakBtn").onclick = () => speakRussian(d.ru);
+    $("spotCookModeBtn").onclick = () => openCookMode(d.id);
+    $("spotCookBtn").onclick = () => recordCook(d.id);
+  }
+
+  function renderAssistantGrid(ranked) {
+    const hasFridge = fridgeSet.size > 0;
+    const readyCount = hasFridge ? ranked.filter(r => r.missingIngs.length === 0).length : 0;
+    $("assistantSummary").textContent = hasFridge ? `${ranked.length} món · ${readyCount} món đủ đồ nấu ngay` : `${ranked.length} món phù hợp`;
+    if (!ranked.length) { $("assistantGrid").innerHTML = `<div class="empty-state"><strong>Chưa có món nào khớp bộ lọc</strong></div>`; return; }
+
+    $("assistantGrid").innerHTML = ranked.map((r, i) => {
+      const d = r.dish, pctIng = Math.round(r.ingRatio * 100);
+      return `
+        <article class="dish-card ${i === 0 ? "is-done" : ""}">
+          <div class="card-head">
+            <div class="dish-emoji">${esc(d.e)}</div>
+            <div class="card-head-right">
+              <span class="badge ${r.score >= 80 ? "badge-green" : "badge-gold"}">⭐ ${r.score}%</span>
+              <span class="badge">⏱ ${esc(d.time)}p</span>
+            </div>
+          </div>
+          <h3 class="dish-title-vi">${esc(d.vi)}</h3>
+          ${d.ru ? `<div class="dish-ru-row"><div class="dish-title-ru" lang="ru">${esc(d.ru)}</div><button type="button" class="speak-btn" data-speak="${esc(d.ru)}">🔊</button></div>` : ""}
+          <div class="macro-bar">
+            <div class="macro-pill macro-kcal"><span>⚡ ${esc(d.kcal || 0)} kcal</span><span class="macro-label">ккал</span></div>
+            <div class="macro-pill macro-pro"><span>💪 ${esc(d.protein || 0)}g đạm</span><span class="macro-label">бело́к</span></div>
+          </div>
+          ${hasFridge ? `
+            <div class="match-bar-wrap">
+              <div class="match-bar-top"><span>Tủ lạnh</span><span style="color:${pctIng === 100 ? "var(--accent)" : "var(--gold)"}">${r.matchedIngs.length}/${r.totalRelevant} (${pctIng}%)</span></div>
+              <div class="match-bar-track"><div class="match-bar-fill" style="width:${pctIng}%;background:${pctIng === 100 ? "var(--accent)" : "var(--gold)"}"></div></div>
+            </div>` : ""}
+          <div class="ing-list" style="margin:2px 0">
+            ${r.matchedIngs.map(x => `<span class="ing-tag have">✓ ${esc(x.split("(")[0].trim())}</span>`).join("")}
+            ${r.missingIngs.map(x => `<span class="ing-tag ${hasFridge ? "miss" : ""}">${hasFridge ? "Thiếu: " : "• "}${esc(x.split("(")[0].trim())}</span>`).join("")}
+          </div>
+          <div class="card-footer">
+            <div class="card-actions" style="grid-template-columns:1fr 1fr">
+              <button type="button" class="btn btn-primary" data-cookmode="${d.id}">👨‍🍳 Vào bếp</button>
+              <button type="button" class="btn" data-pick="${d.id}">👆 Chọn xem</button>
+            </div>
+          </div>
+        </article>`;
+    }).join("");
+
+    $("assistantGrid").querySelectorAll("[data-speak]").forEach(b => b.onclick = () => speakRussian(b.dataset.speak));
+    $("assistantGrid").querySelectorAll("[data-cookmode]").forEach(b => b.onclick = () => openCookMode(b.dataset.cookmode));
+    $("assistantGrid").querySelectorAll("[data-pick]").forEach(b => b.onclick = () => {
+      assistantState.spotlightId = b.dataset.pick; renderSpotlight(ranked, false); window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  function syncAssistantControlsUI() {
+    $("timeSegments").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.time) === assistantState.maxTime));
+    $("goalSegments").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.goal === assistantState.goal));
+    $("assistantCatSelect").value = assistantState.cat;
+    $("assistantLightOnly").checked = assistantState.lightOnly;
+    $("ignoreStaplesCheck").checked = assistantState.ignoreStaples;
+  }
+
+  function renderAssistant() {
+    renderFridgeChips();
+    const ranked = evaluateDishesForToday();
+    renderSpotlight(ranked, false);
+    renderAssistantGrid(ranked);
+  }
+
+  /* ================= TAB 3: THỰC ĐƠN TUẦN & CHECKLIST ĐI CHỢ SONG NGỮ ================= */
+  function buildShoppingItems() {
+    const map = new Map();
+    const dishById = new Map(dishes.map(d => [String(d.id), d]));
+
+    WEEK_DAYS.forEach(day => {
+      const slotObj = weekPlan[day.key] || {};
+      MEAL_SLOTS.forEach(slot => {
+        const d = dishById.get(String(slotObj[slot.key]));
+        if (!d) return;
+        d.ingredients.forEach(raw => {
+          const key = getIngredientKey(raw);
+          if (!key || isPantryStaple(key) || fridgeSet.has(key)) return;
+          if (!map.has(key)) map.set(key, { key, label: raw, count: 1, custom: false });
+          else {
+            const it = map.get(key);
+            it.count++;
+            if (!it.label.includes("(") && raw.includes("(")) it.label = raw;
+          }
+        });
+      });
+    });
+
+    customShopItems.forEach(c => {
+      map.set(c.id, { key: c.id, label: c.label, count: 1, custom: true });
+    });
+
+    return [...map.values()];
+  }
+
+  function renderPlanner() {
+    const dishById = new Map(dishes.map(d => [String(d.id), d]));
+    const todayJsDay = new Date().getDay();
+    let totalMeals = 0, totalLight = 0, totalKcal = 0, totalPro = 0, activeDays = 0;
+
+    const optionsHtml = `<option value="">— Chưa chọn / Не вы́брано —</option>` +
+      dishes.map(d => `<option value="${d.id}">${esc(d.e)} ${esc(d.vi)} (${d.protein}g đạm)</option>`).join("");
+
+    $("weekGrid").innerHTML = WEEK_DAYS.map(day => {
+      const slots = weekPlan[day.key] || {};
+      let dayKcal = 0, dayPro = 0, dayMeals = 0;
+      MEAL_SLOTS.forEach(s => {
+        const d = dishById.get(String(slots[s.key]));
+        if (d) { dayKcal += d.kcal || 0; dayPro += d.protein || 0; dayMeals++; totalMeals++; if (d.light) totalLight++; }
+      });
+      if (dayMeals > 0) { activeDays++; totalKcal += dayKcal; totalPro += dayPro; }
+
+      return `
+        <div class="day-card ${day.jsDay === todayJsDay ? "today" : ""}">
+          <div class="day-head">
+            <div>
+              <div class="day-title">${day.vi} ${day.jsDay === todayJsDay ? "· Hôm nay" : ""}</div>
+              <div class="day-ru">${day.ru}</div>
+            </div>
+            <div class="day-macros">⚡ ${dayKcal} · 💪 ${dayPro}g</div>
+          </div>
+          ${MEAL_SLOTS.map(s => {
+            const selId = slots[s.key] || "";
+            const d = dishById.get(String(selId));
+            return `
+              <div class="meal-slot">
+                <div class="meal-slot-top">
+                  <span>${s.label}</span>
+                  ${d ? `<button type="button" class="stress-btn" data-cookmode="${d.id}">👨‍🍳 Nấu</button>` : ""}
+                </div>
+                <select data-day="${day.key}" data-slot="${s.key}">
+                  ${optionsHtml}
+                </select>
+              </div>`;
+          }).join("")}
+        </div>`;
+    }).join("");
+
+    // Đặt giá trị đã lưu và gắn sự kiện thay đổi
+    $("weekGrid").querySelectorAll("select[data-day]").forEach(sel => {
+      const dk = sel.dataset.day, sk = sel.dataset.slot;
+      sel.value = weekPlan[dk]?.[sk] || "";
+      sel.onchange = () => {
+        if (!weekPlan[dk]) weekPlan[dk] = {};
+        weekPlan[dk][sk] = sel.value;
+        savePlan();
+        renderPlanner();
+        renderDashboard();
+      };
+    });
+    $("weekGrid").querySelectorAll("[data-cookmode]").forEach(b => b.onclick = () => openCookMode(b.dataset.cookmode));
+
+    $("planMealsCount").textContent = `${totalMeals}/21`;
+    $("planAvgKcal").textContent = activeDays ? Math.round(totalKcal / activeDays) : 0;
+    $("planAvgPro").textContent = `${activeDays ? Math.round(totalPro / activeDays) : 0}g`;
+    $("planHealthyPct").textContent = `${totalMeals ? Math.round((totalLight / totalMeals) * 100) : 0}%`;
+
+    renderShoppingList();
+  }
+
+  function renderShoppingList() {
+    const items = buildShoppingItems();
+    const wrap = $("shoppingList");
+    if (!items.length) {
+      wrap.innerHTML = `<div style="text-align:center;padding:22px 10px;color:var(--text-muted);font-size:.86rem">🛒 Chưa cần mua gì thêm! Xếp lịch tuần hoặc nhấn "✨ Tự xếp thực đơn tuần" để tạo danh sách đi chợ.</div>`;
+      return;
+    }
+
+    wrap.innerHTML = items.map(it => {
+      const checked = shopChecked.has(it.key);
+      const parts = it.label.split("(");
+      const viPart = parts[0].trim();
+      const ruPart = parts[1] ? parts[1].replace(")", "").trim() : "";
+      return `
+        <div class="shop-item ${checked ? "checked" : ""}" data-skey="${esc(it.key)}">
+          <div class="shop-item-left">
+            <input type="checkbox" ${checked ? "checked" : ""} style="width:18px;height:18px;pointer-events:none">
+            <div>
+              <div class="shop-name">${esc(viPart)} ${it.count > 1 ? `<span style="color:var(--text-muted);font-size:.78rem">(×${it.count} bữa)</span>` : ""}</div>
+              ${ruPart ? `<div class="shop-ru" lang="ru">${esc(ruPart)}</div>` : ""}
+            </div>
+          </div>
+          <div style="display:flex;gap:5px;align-items:center">
+            ${ruPart ? `<button type="button" class="speak-btn" data-speak="${esc(ruPart)}" style="width:30px;height:30px;font-size:.85rem">🔊</button>` : ""}
+            ${it.custom ? `<button type="button" class="stress-btn" data-delshop="${esc(it.key)}" style="color:var(--danger)">✕</button>` : ""}
+          </div>
+        </div>`;
+    }).join("");
+
+    wrap.querySelectorAll(".shop-item").forEach(row => {
+      row.onclick = (e) => {
+        if (e.target.closest("button")) return;
+        const k = row.dataset.skey;
+        if (shopChecked.has(k)) shopChecked.delete(k); else shopChecked.add(k);
+        saveShoppingState(); renderShoppingList(); renderDashboard();
+      };
+    });
+    wrap.querySelectorAll("[data-speak]").forEach(b => b.onclick = (e) => { e.stopPropagation(); speakRussian(b.dataset.speak); });
+    wrap.querySelectorAll("[data-delshop]").forEach(b => b.onclick = (e) => {
+      e.stopPropagation();
+      customShopItems = customShopItems.filter(x => x.id !== b.dataset.delshop);
+      shopChecked.delete(b.dataset.delshop);
+      saveShoppingState(); renderShoppingList(); renderDashboard();
+    });
+  }
+
+  function autoGenerateWeekPlan() {
+    const breakfasts = dishes.filter(d => d.cat === "breakfast" || d.cat === "snack");
+    const mains = dishes.filter(d => d.cat === "main" || d.cat === "soup");
+    const lightDinners = dishes.filter(d => d.light && (d.cat === "main" || d.cat === "soup" || d.cat === "veg"));
+    if (!dishes.length) return;
+
+    const pickCycle = (arr, idx) => (arr.length ? arr[idx % arr.length].id : dishes[idx % dishes.length].id);
+    // Xáo trộn nhẹ để mỗi lần bấm tạo ra 1 thực đơn mới mẻ, ưu tiên giàu đạm
+    const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+    const bPool = shuffle(breakfasts.length ? breakfasts : dishes);
+    const lPool = shuffle(mains.length ? mains : dishes).sort((a, b) => (b.protein || 0) - (a.protein || 0));
+    const dPool = shuffle(lightDinners.length ? lightDinners : dishes);
+
+    WEEK_DAYS.forEach((day, idx) => {
+      weekPlan[day.key] = {
+        breakfast: String(pickCycle(bPool, idx)),
+        lunch: String(pickCycle(lPool, idx)),
+        dinner: String(pickCycle(dPool, idx + 2))
+      };
+    });
+    savePlan();
+    renderPlanner();
+    renderDashboard();
+    showToast("✨ Đã tự động xếp thực đơn tuần giàu đạm & lành mạnh! / План гото́в!");
+  }
+
+  /* ================= TAB 4: TỪ VỰNG BẾP NGA & FLASHCARD ================= */
+  function buildVocabList() {
+    const items = [];
+    const seen = new Set();
+
+    // 1. Tên món ăn
+    dishes.forEach(d => {
+      if (!d.ru) return;
+      const k = "dish:" + normalizeSearch(d.ru);
+      if (seen.has(k)) return;
+      seen.add(k);
+      items.push({ type: "dish", typeLabel: "🍽️ Món ăn", ru: d.ru, vi: d.vi, ex: `⏱ ${d.time}p · 💪 ${d.protein}g đạm` });
+    });
+
+    // 2. Nguyên liệu có cặp Việt (Nga)
+    dishes.forEach(d => d.ingredients.forEach(raw => {
+      const m = raw.match(/^(.+?)\s*\((.+?)\)\s*$/);
+      if (!m) return;
+      const vi = m[1].trim(), ru = m[2].trim();
+      const k = "ing:" + normalizeSearch(ru);
+      if (seen.has(k)) return;
+      seen.add(k);
+      items.push({ type: "ing", typeLabel: "🥕 Nguyên liệu", ru, vi, ex: `Dùng trong: ${d.vi}` });
+    }));
+
+    // 3. Động từ nấu ăn thiết yếu
+    COOKING_VERBS.forEach(v => {
+      items.push({ type: "verb", typeLabel: "🔥 Động từ bếp", ru: v.ru, vi: v.vi, ex: v.ex });
+    });
+
+    return items;
+  }
+
+  function renderVocab() {
+    const q = normalizeSearch($("vocabSearch").value);
+    const typeF = $("vocabTypeFilter").value;
+    const all = buildVocabList().filter(v => {
+      if (typeF !== "all" && v.type !== typeF) return false;
+      if (q && !normalizeSearch(`${v.ru} ${v.vi} ${v.ex}`).includes(q)) return false;
+      return true;
+    });
+
+    $("vocabListWrap").hidden = vocabMode !== "list";
+    $("vocabCardsWrap").hidden = vocabMode !== "cards";
+
+    if (vocabMode === "list") {
+      if (!all.length) {
+        $("vocabListWrap").innerHTML = `<div class="empty-state"><strong>Không tìm thấy từ vựng / Слова́ не на́йдены</strong></div>`;
+        return;
+      }
+      $("vocabListWrap").innerHTML = all.map(v => `
+        <div class="vocab-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="badge badge-green">${v.typeLabel}</span>
+            <button type="button" class="speak-btn" data-speak="${esc(v.ru)}">🔊</button>
+          </div>
+          <div class="vocab-ru" lang="ru">${esc(v.ru)}</div>
+          <div class="vocab-vi">${esc(v.vi)}</div>
+          <div class="vocab-ex">${esc(v.ex)}</div>
+        </div>`).join("");
+      $("vocabListWrap").querySelectorAll("[data-speak]").forEach(b => b.onclick = () => speakRussian(b.dataset.speak));
+    } else {
+      fcList = all.length ? all : buildVocabList();
+      if (fcIndex >= fcList.length) fcIndex = 0;
+      renderFlashcard();
+    }
+  }
+
+  function renderFlashcard() {
+    if (!fcList.length) return;
+    const cur = fcList[fcIndex];
+    $("fcProgress").textContent = `Thẻ ${fcIndex + 1} / ${fcList.length}`;
+    $("fcTypeBadge").textContent = cur.typeLabel;
+    $("fcFront").textContent = cur.ru;
+    $("fcBack").textContent = cur.vi;
+    $("fcBack").hidden = !fcFlipped;
+    $("fcHint").textContent = fcFlipped ? cur.ex : "Chạm vào thẻ để lật nghĩa / Нажми́те, что́бы переверну́ть";
+  }
+
+  /* ================= CHẾ ĐỘ VÀO BẾP (COOKING MODE + TIMER + WAKE LOCK) ================= */
+  function formatMMSS(sec) {
+    const m = Math.floor(sec / 60), s = sec % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function stopTimer() {
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  }
+
+  function setTimerMinutes(mins) {
+    stopTimer();
+    timerTotalSec = Math.max(1, Math.round(mins)) * 60;
+    timerLeftSec = timerTotalSec;
+    $("timerDisplay").textContent = formatMMSS(timerLeftSec);
+  }
+
+  async function acquireWakeLock() {
+    if (!("wakeLock" in navigator)) {
+      $("wakeLockStatus").textContent = "📱 Giữ sáng: tự bật trên trình duyệt hỗ trợ";
+      return;
+    }
+    try {
+      wakeLockObj = await navigator.wakeLock.request("screen");
+      $("wakeLockStatus").textContent = "💡 Đang giữ sáng màn hình / Экра́н не пога́снет";
+      wakeLockObj.addEventListener("release", () => {
+        $("wakeLockStatus").textContent = "📱 Đã tắt giữ sáng";
+      });
+    } catch (e) {
+      $("wakeLockStatus").textContent = "📱 Giữ sáng: chưa bật";
+    }
+  }
+
+  function releaseWakeLock() {
+    if (wakeLockObj) { wakeLockObj.release().catch(() => {}); wakeLockObj = null; }
+  }
+
+  function openCookMode(dishId) {
+    const d = dishes.find(x => String(x.id) === String(dishId));
+    if (!d) return;
+    cookDishId = d.id;
+    $("cookTitle").textContent = `${d.e} ${d.vi}`;
+    $("cookRuTitle").textContent = d.ru || "";
+    $("cookMacrosRow").innerHTML = `
+      <div class="macro-pill macro-kcal"><span>⚡ ${d.kcal || 0} kcal</span><span class="macro-label">⏱ ${d.time} phút</span></div>
+      <div class="macro-pill macro-pro"><span>💪 ${d.protein || 0}g đạm</span><span class="macro-label">${d.light ? "🌿 Ít dầu" : "Món ăn"}</span></div>`;
+
+    // Tách nguyên liệu để tick chuẩn bị
+    $("cookIngredientsList").innerHTML = d.ingredients.length
+      ? d.ingredients.map(i => `<div class="cook-step-item"><input type="checkbox" style="width:20px;height:20px;margin-top:2px;pointer-events:none"><span>${esc(i)}</span></div>`).join("")
+      : `<div style="color:var(--text-muted);font-size:.88rem">Chưa nhập danh sách nguyên liệu.</div>`;
+
+    // Tách công thức theo dòng hoặc dấu chấm thành từng bước to rõ
+    const rawSteps = (d.note || "Thực hiện theo sở thích ít dầu mỡ của bạn.")
+      .split(/\n+|(?<=\.)\s+/)
+      .map(s => s.trim())
+      .filter(Boolean);
+    $("cookStepsList").innerHTML = rawSteps.map((st, idx) =>
+      `<div class="cook-step-item"><input type="checkbox" style="width:20px;height:20px;margin-top:2px;pointer-events:none"><span><strong>Bước ${idx + 1}:</strong> ${esc(st)}</span></div>`
+    ).join("");
+
+    $("cookModal").querySelectorAll(".cook-step-item").forEach(row => {
+      row.onclick = () => {
+        const cb = row.querySelector("input");
+        cb.checked = !cb.checked;
+        row.classList.toggle("done-step", cb.checked);
+      };
+    });
+
+    setTimerMinutes(d.time || 15);
+    $("timerDishDefaultBtn").textContent = `Món (${d.time}p)`;
+    $("cookModal").showModal();
+    acquireWakeLock();
+  }
+
+  function closeCookMode() {
+    stopTimer();
+    releaseWakeLock();
+    $("cookModal").close();
+  }
+
+  /* ================= MODAL THÊM / SỬA MÓN & SAO LƯU JSON ================= */
+  function populateFormHelpers() {
+    const catOptions = Object.entries(CATEGORIES).map(([k, v]) => `<option value="${k}">${v.icon} ${v.vi} / ${v.ru}</option>`).join("");
+    $("fCat").innerHTML = catOptions;
+    $("assistantCatSelect").innerHTML = `<option value="all">🍽️ Mọi nhóm món</option>` + catOptions;
+    $("emojiPicks").innerHTML = QUICK_EMOJIS.map(em => `<button type="button" class="emoji-pick" data-em="${em}">${em}</button>`).join("");
+    $("emojiPicks").querySelectorAll(".emoji-pick").forEach(b => b.onclick = () => { $("fEmoji").value = b.dataset.em; });
+  }
+
+  function openDishModal(editId = null) {
+    $("dishForm").reset();
+    if (editId !== null) {
+      const d = dishes.find(x => String(x.id) === String(editId));
+      if (!d) return;
+      $("modalTitle").textContent = "Chỉnh sửa món / Редакти́ровать";
+      $("fId").value = d.id; $("fVi").value = d.vi; $("fRu").value = d.ru;
+      $("fCat").value = d.cat; $("fDiff").value = d.diff;
+      $("fKcal").value = d.kcal ?? 0; $("fProtein").value = d.protein ?? 0;
+      $("fTime").value = d.time; $("fEmoji").value = d.e;
+      $("fIngredients").value = d.ingredients.join(", "); $("fNote").value = d.note;
+      $("fLight").checked = d.light; $("fDone").checked = d.done; $("fFav").checked = d.fav;
+    } else {
+      $("modalTitle").textContent = "Thêm món mới / Доба́вить блю́до";
+      $("fId").value = ""; $("fEmoji").value = "🍲"; $("fTime").value = 20;
+      $("fKcal").value = 250; $("fProtein").value = 20; $("fLight").checked = true;
+    }
+    $("dishModal").showModal();
+    $("fVi").focus();
+  }
+
+  function renderAll() {
+    renderDashboard();
+    renderCategoryChips();
+    renderDishGrid();
+    if (activeView === "assistant") renderAssistant();
+    if (activeView === "planner") renderPlanner();
+    if (activeView === "vocab") renderVocab();
+  }
+
+  /* ================= GẮN TOÀN BỘ SỰ KIỆN ================= */
+  $("themeBtn").onclick = toggleTheme;
+  $("addBtn").onclick = () => openDishModal(null);
+  $("closeModalBtn").onclick = () => $("dishModal").close();
+  $("cancelModalBtn").onclick = () => $("dishModal").close();
+  $("backupBtn").onclick = () => $("backupModal").showModal();
+  $("closeBackupBtn").onclick = () => $("backupModal").close();
+  $("doneBackupBtn").onclick = () => $("backupModal").close();
+
+  $("searchInput").oninput = renderDishGrid;
+  $("statusFilter").onchange = renderDishGrid;
+  $("sortSelect").onchange = renderDishGrid;
+  document.querySelectorAll(".nav-tab").forEach(b => b.onclick = () => switchView(b.dataset.view));
+  $("quickJumpAssistant").onclick = () => switchView("assistant");
+
+  // Trợ lý
+  $("timeSegments").querySelectorAll(".seg-btn").forEach(b => b.onclick = () => { assistantState.maxTime = Number(b.dataset.time); assistantState.spotlightId = null; syncAssistantControlsUI(); renderAssistant(); });
+  $("goalSegments").querySelectorAll(".seg-btn").forEach(b => b.onclick = () => { assistantState.goal = b.dataset.goal; assistantState.spotlightId = null; syncAssistantControlsUI(); renderAssistant(); });
+  $("assistantCatSelect").onchange = e => { assistantState.cat = e.target.value; assistantState.spotlightId = null; renderAssistant(); };
+  $("assistantLightOnly").onchange = e => { assistantState.lightOnly = e.target.checked; assistantState.spotlightId = null; renderAssistant(); };
+  $("ignoreStaplesCheck").onchange = e => { assistantState.ignoreStaples = e.target.checked; assistantState.spotlightId = null; renderAssistant(); };
+  $("fridgeSearch").oninput = renderFridgeChips;
+  $("fridgePresetBtn").onclick = () => {
+    ["trứng gà", "gạo", "ức gà", "cà rốt", "cà chua", "tỏi", "hành tây", "hành lá", "chuối"].forEach(k => fridgeSet.add(k));
+    saveFridge(); assistantState.spotlightId = null; renderDashboard(); renderAssistant(); showToast("⚡ Đã chọn nhanh đồ hay có");
+  };
+  $("fridgeClearBtn").onclick = () => { fridgeSet.clear(); saveFridge(); assistantState.spotlightId = null; renderDashboard(); renderAssistant(); showToast("🧹 Đã xóa chọn tủ lạnh"); };
+
+  // Lịch tuần & Đi chợ
+  $("autoPlanBtn").onclick = autoGenerateWeekPlan;
+  $("clearPlanBtn").onclick = () => {
+    if (!confirm("Xóa toàn bộ lịch ăn tuần này? / Очи́стить план на неде́лю?")) return;
+    weekPlan = ensureEmptyWeekPlan(); savePlan(); renderPlanner(); renderDashboard(); showToast("🗑 Đã xóa lịch tuần");
+  };
+  $("addCustomShopBtn").onclick = () => {
+    const val = $("customShopInput").value.trim();
+    if (!val) return;
+    customShopItems.push({ id: "custom_" + Date.now(), label: val });
+    $("customShopInput").value = "";
+    saveShoppingState(); renderShoppingList(); renderDashboard();
+  };
+  $("customShopInput").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); $("addCustomShopBtn").click(); } };
+  $("moveBoughtToFridgeBtn").onclick = () => {
+    const items = buildShoppingItems().filter(it => shopChecked.has(it.key));
+    if (!items.length) { showToast("Hãy tick vào các món đã mua trước nhé!"); return; }
+    let moved = 0;
+    items.forEach(it => {
+      if (!it.custom) { fridgeSet.add(it.key); moved++; }
+      else customShopItems = customShopItems.filter(c => c.id !== it.key);
+      shopChecked.delete(it.key);
+    });
+    saveFridge(); saveShoppingState(); renderAll();
+    showToast(`🧊 Đã chuyển ${moved} nguyên liệu vào Tủ lạnh! / Доба́влено в холоди́льник!`);
+  };
+  $("copyShopBtn").onclick = async () => {
+    const items = buildShoppingItems().filter(it => !shopChecked.has(it.key));
+    if (!items.length) { showToast("Danh sách đi chợ đang trống"); return; }
+    const text = "🛒 Đi chợ / Поку́пки:\n" + items.map(i => `- ${i.label}`).join("\n");
+    try { await navigator.clipboard.writeText(text); showToast("📋 Đã copy danh sách đi chợ!"); }
+    catch (e) { showToast("Không copy tự động được trên trình duyệt này"); }
+  };
+
+  // Từ vựng & Flashcard
+  $("vocabModeSegs").querySelectorAll(".seg-btn").forEach(b => b.onclick = () => {
+    vocabMode = b.dataset.vmode; fcFlipped = false;
+    $("vocabModeSegs").querySelectorAll(".seg-btn").forEach(x => x.classList.toggle("active", x.dataset.vmode === vocabMode));
+    renderVocab();
+  });
+  $("vocabSearch").oninput = renderVocab;
+  $("vocabTypeFilter").onchange = () => { fcIndex = 0; fcFlipped = false; renderVocab(); };
+  $("flashcardBox").onclick = () => { fcFlipped = !fcFlipped; renderFlashcard(); };
+  $("fcPrevBtn").onclick = () => { if (!fcList.length) return; fcIndex = (fcIndex - 1 + fcList.length) % fcList.length; fcFlipped = false; renderFlashcard(); };
+  $("fcNextBtn").onclick = () => { if (!fcList.length) return; fcIndex = (fcIndex + 1) % fcList.length; fcFlipped = false; renderFlashcard(); };
+  $("fcSpeakBtn").onclick = () => { if (fcList[fcIndex]) speakRussian(fcList[fcIndex].ru); };
+  $("fcShuffleBtn").onclick = () => { fcList.sort(() => Math.random() - 0.5); fcIndex = 0; fcFlipped = false; renderFlashcard(); showToast("🔀 Đã xáo trộn thẻ!"); };
+
+  // Chế độ Vào Bếp
+  $("closeCookBtn").onclick = closeCookMode;
+  $("cancelCookBtn").onclick = closeCookMode;
+  $("cookModal").addEventListener("cancel", () => { stopTimer(); releaseWakeLock(); });
+  $("cookSpeakBtn").onclick = () => { const d = dishes.find(x => String(x.id) === String(cookDishId)); if (d?.ru) speakRussian(d.ru); };
+  $("finishCookBtn").onclick = () => { if (cookDishId) recordCook(cookDishId); closeCookMode(); };
+  $("timerStartBtn").onclick = () => {
+    if (timerInterval) return;
+    if (timerLeftSec <= 0) timerLeftSec = timerTotalSec;
+    timerInterval = setInterval(() => {
+      timerLeftSec--;
+      $("timerDisplay").textContent = formatMMSS(Math.max(0, timerLeftSec));
+      if (timerLeftSec <= 0) {
+        stopTimer();
+        playTimerDoneBeep();
+        showToast("⏰ Hết giờ rồi! Kiểm tra món ăn nhé! / Вре́мя вы́шло!");
+      }
+    }, 1000);
+  };
+  $("timerPauseBtn").onclick = stopTimer;
+  $("timerResetBtn").onclick = () => { stopTimer(); timerLeftSec = timerTotalSec; $("timerDisplay").textContent = formatMMSS(timerLeftSec); };
+  $("cookModal").querySelectorAll("[data-tmin]").forEach(b => b.onclick = () => setTimerMinutes(Number(b.dataset.tmin)));
+  $("timerDishDefaultBtn").onclick = () => { const d = dishes.find(x => String(x.id) === String(cookDishId)); setTimerMinutes(d?.time || 15); };
+
+  // Form thêm/sửa món
+  $("insertStressBtn").onclick = () => {
+    const inp = $("fRu"), pos = inp.selectionStart ?? inp.value.length;
+    inp.value = inp.value.slice(0, pos) + "\u0301" + inp.value.slice(pos);
+    inp.focus(); inp.setSelectionRange(pos + 1, pos + 1);
+  };
+  $("dishForm").onsubmit = e => {
+    e.preventDefault();
+    const vi = $("fVi").value.trim();
+    if (!vi) { showToast("⚠️ Nhập tên món tiếng Việt"); $("fVi").focus(); return; }
+    const timeVal = Number($("fTime").value), kcalVal = Number($("fKcal").value), proVal = Number($("fProtein").value);
+    if (!Number.isFinite(timeVal) || timeVal < 1 || kcalVal < 0 || proVal < 0) { showToast("⚠️ Kiểm tra lại thời gian / calo / đạm"); return; }
+
+    const editId = $("fId").value;
+    const payload = {
+      vi, ru: $("fRu").value.trim(), e: $("fEmoji").value.trim() || "🍲",
+      cat: $("fCat").value, diff: $("fDiff").value,
+      kcal: Math.round(kcalVal), protein: Math.round(proVal), time: Math.round(timeVal),
+      ingredients: $("fIngredients").value.split(",").map(s => s.trim()).filter(Boolean),
+      note: $("fNote").value.trim(), light: $("fLight").checked, done: $("fDone").checked, fav: $("fFav").checked
+    };
+    if (editId) {
+      const idx = dishes.findIndex(x => String(x.id) === String(editId));
+      if (idx !== -1) { dishes[idx] = { ...dishes[idx], ...payload }; showToast("✅ Đã cập nhật món"); }
+    } else {
+      dishes.unshift({ id: Date.now(), cookCount: payload.done ? 1 : 0, lastCooked: payload.done ? new Date().toLocaleDateString("vi-VN") : "", ...payload });
+      showToast("✨ Đã thêm món mới");
+    }
+    saveData(); renderAll(); $("dishModal").close();
+  };
+
+  // JSON Backup
+  $("exportJsonBtn").onclick = () => {
+    try {
+      const blob = new Blob([JSON.stringify({
+        app: "BepKienTri_MenuMonAn", version: 3, exportedAt: new Date().toISOString(),
+        dishes, fridge: [...fridgeSet], weekPlan, shopChecked: [...shopChecked], customShopItems
+      }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = `bep-kien-tri-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      showToast("📤 Đã xuất file JSON sao lưu");
+    } catch (e) { showToast("⚠️ Lỗi xuất JSON"); }
+  };
+  $("importJsonBtn").onclick = () => $("importFileInput").click();
+  $("importFileInput").onchange = e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.dishes) ? parsed.dishes : null);
+        if (!list || !list.length) { showToast("⚠️ File JSON không hợp lệ"); return; }
+        if (!confirm(`Tìm thấy ${list.length} món. Nhấn OK để khôi phục toàn bộ dữ liệu?`)) return;
+        const defMap = new Map(DEFAULT_DISHES.map(d => [d.vi.toLowerCase(), d]));
+        dishes = list.map((it, i) => {
+          const norm = normalizeDish(it, Date.now() + i);
+          const def = defMap.get(norm.vi.toLowerCase());
+          if (def) { if (it.kcal === undefined) norm.kcal = def.kcal; if (it.protein === undefined) norm.protein = def.protein; }
+          return norm;
+        });
+        if (Array.isArray(parsed?.fridge)) { fridgeSet = new Set(parsed.fridge.map(x => String(x).toLowerCase())); saveFridge(); }
+        if (parsed?.weekPlan && typeof parsed.weekPlan === "object") { weekPlan = { ...ensureEmptyWeekPlan(), ...parsed.weekPlan }; savePlan(); }
+        if (Array.isArray(parsed?.shopChecked)) { shopChecked = new Set(parsed.shopChecked); }
+        if (Array.isArray(parsed?.customShopItems)) { customShopItems = parsed.customShopItems; }
+        saveShoppingState(); saveData(); renderAll(); $("backupModal").close();
+        showToast(`📥 Đã khôi phục ${dishes.length} món!`);
+      } catch (err) { showToast("⚠️ Lỗi đọc file JSON"); }
+      finally { $("importFileInput").value = ""; }
+    };
+    reader.readAsText(file);
+  };
+  $("mergeDefaultsBtn").onclick = () => {
+    const names = new Set(dishes.map(d => d.vi.toLowerCase()));
+    let added = 0;
+    DEFAULT_DISHES.forEach(def => {
+      if (!names.has(def.vi.toLowerCase())) { dishes.push({ ...def, id: Date.now() + added + 10, ingredients: [...def.ingredients] }); added++; }
+    });
+    if (added) { saveData(); renderAll(); $("backupModal").close(); showToast(`➕ Đã thêm ${added} món mẫu`); }
+    else showToast("✅ Bạn đã có đủ 22 món mẫu rồi");
+  };
+  $("resetDefaultBtn").onclick = () => {
+    if (!confirm("Khôi phục 22 món mặc định?")) return;
+    dishes = DEFAULT_DISHES.map(d => ({ ...d, ingredients: [...d.ingredients] }));
+    saveData(); renderAll(); $("backupModal").close(); showToast("🔄 Đã khôi phục 22 món mẫu");
+  };
+
+  /* ================= KHỞI CHẠY ỨNG DỤNG ================= */
+  initTheme();
+  initPWA();
+  populateFormHelpers();
+  loadData();
+  syncAssistantControlsUI();
+  renderAll();
+})();
+</script>
+</body>
+</html>
