@@ -1,5 +1,5 @@
-/* Service Worker cho Bếp Kiên Trì PWA/APK - chạy 100% offline */
-const CACHE_NAME = "bep-kien-tri-v3.0.0";
+/* Service Worker cho Bếp Kiên Trì v3.3.0 (PWA & APK-Ready) */
+const CACHE_NAME = "bep-kien-tri-v3.3.0";
 const ASSETS = [
   "./",
   "./index.html",
@@ -10,7 +10,11 @@ const ASSETS = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(ASSETS.map((url) => cache.add(url)))
+    )
+  );
   self.skipWaiting();
 });
 
@@ -36,7 +40,7 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", clone));
           return res;
         })
-        .catch(() => caches.match("./index.html"))
+        .catch(() => caches.match("./index.html").then((r) => r || caches.match("./")))
     );
     return;
   }
@@ -50,7 +54,7 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
         return res;
-      });
+      }).catch(() => cached);
     })
   );
 });

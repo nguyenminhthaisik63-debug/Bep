@@ -1,0 +1,18 @@
+{
+  "name": "bep-kien-tri",
+  "version": "3.3.0",
+  "private": true,
+  "description": "Bếp Kiên Trì - Offline Menu, Meal Planner, Shopping & Russian Kitchen Vocab APK",
+  "scripts": {
+    "prepare:web": "node scripts/prepare-android.mjs",
+    "android:init": "node scripts/prepare-android.mjs && npx cap add android && npx cap sync android",
+    "android:sync": "node scripts/prepare-android.mjs && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2"
+  }
+}

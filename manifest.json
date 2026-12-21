@@ -1,10 +1,10 @@
 {
-  "id": "./index.html",
-  "name": "Bếp Kiên Trì · Menu Lành Mạnh",
+  "id": "./",
+  "name": "Bếp Kiên Trì · Menu & Đi Chợ",
   "short_name": "Bếp Kiên Trì",
-  "description": "Ứng dụng quản lý thực đơn ít dầu mỡ, giàu đạm, tủ lạnh, thực đơn tuần, chế độ vào bếp & từ vựng ẩm thực Nga–Việt chạy 100% offline.",
+  "description": "Ứng dụng quản lý thực đơn ít dầu mỡ, giàu đạm, tủ lạnh, lịch ăn tuần, đi chợ & sổ giá cửa hàng tiện lợi, lịch sử hóa đơn chi tiêu, đồng bộ GitHub Gist, chế độ vào bếp & từ vựng Nga–Việt chạy offline.",
   "lang": "vi",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "display_override": [
@@ -17,6 +17,7 @@
   "categories": [
     "food",
     "health",
+    "shopping",
     "lifestyle",
     "education"
   ],

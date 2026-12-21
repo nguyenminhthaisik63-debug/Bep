@@ -1,0 +1,13 @@
+{
+  "appId": "io.github.nguyenminhthaisik63.bepkientri",
+  "appName": "Bếp Kiên Trì",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0f1311"
+  }
+}
